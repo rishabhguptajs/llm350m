@@ -7,7 +7,6 @@ A 349M-parameter language model trained from random initialization for about $21
 | Base model | [rishabhguptajs/llm350m-base](https://huggingface.co/rishabhguptajs/llm350m-base) |
 | Chat model (SFT) | [rishabhguptajs/llm350m-sft](https://huggingface.co/rishabhguptajs/llm350m-sft) |
 | GGUF for llama.cpp and Ollama | [rishabhguptajs/llm350m-sft-GGUF](https://huggingface.co/rishabhguptajs/llm350m-sft-GGUF) |
-| Try it in the browser | [rishabhguptajs/llm350m-chat](https://huggingface.co/spaces/rishabhguptajs/llm350m-chat) |
 
 ![llm350m vs. published models of similar size](benchmarks.png)
 
@@ -118,7 +117,7 @@ This is a small model trained on very little data. It writes fluent text but get
 | `sample.py`, `chat.py` | Generation and a terminal chat |
 | `export_hf.py`, `verify_hf.py`, `export_gguf.py` | Converts checkpoints to Hugging Face Llama format and checks the result matches the original |
 | `release.py`, `upload_hf.py` | Modal jobs that filled the missing benchmarks, exported both models and push them to the Hub |
-| `hf/`, `space/` | Model cards for the Hub repos and the Gradio demo |
+| `hf/`, `space/` | Model cards for the Hub repos, and a Gradio chat app (`python space/app.py`) |
 | `bench_card.py`, `report.py` | Benchmark image and HTML report |
 | `research/` | Architecture, tokenizer and data experiments run before training |
 | `docs/pipeline.md` | Detailed reference for the data pipeline and Modal stages |

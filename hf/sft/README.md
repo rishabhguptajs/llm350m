@@ -24,7 +24,7 @@ datasets:
 
 The chat version of [llm350m-base](https://huggingface.co/rishabhguptajs/llm350m-base), a 349M-parameter model trained from random initialization on 2.3B tokens for about $21. This model adds 10 minutes of supervised fine-tuning on 24,400 conversations.
 
-Code and training logs: [github.com/rishabhguptajs/llm350m](https://github.com/rishabhguptajs/llm350m). Try it: [llm350m chat Space](https://huggingface.co/spaces/rishabhguptajs/llm350m-chat). GGUF for llama.cpp and Ollama: [llm350m-sft-GGUF](https://huggingface.co/rishabhguptajs/llm350m-sft-GGUF).
+Code and training logs: [github.com/rishabhguptajs/llm350m](https://github.com/rishabhguptajs/llm350m). GGUF for llama.cpp and Ollama: [llm350m-sft-GGUF](https://huggingface.co/rishabhguptajs/llm350m-sft-GGUF).
 
 ## Use
 

@@ -1,0 +1,86 @@
+{
+  "r50k_base": {
+    "n_vocab": 50257,
+    "python": 19047,
+    "README": 2338,
+    "model.py": 3864,
+    "data.py": 1238,
+    "train.py": 6014,
+    "prepare_data.py": 3283,
+    "modal_app.py": 2502,
+    "sample.py": 673,
+    "hellaswag.py": 1473
+  },
+  "p50k_base": {
+    "n_vocab": 50281,
+    "python": 15006,
+    "README": 2331,
+    "model.py": 2988,
+    "data.py": 970,
+    "train.py": 4616,
+    "prepare_data.py": 2454,
+    "modal_app.py": 2162,
+    "sample.py": 597,
+    "hellaswag.py": 1219
+  },
+  "prefix32k_spaces": {
+    "n_vocab": 32768,
+    "python": 15563,
+    "README": 2410,
+    "model.py": 3086,
+    "data.py": 1022,
+    "train.py": 4781,
+    "prepare_data.py": 2535,
+    "modal_app.py": 2266,
+    "sample.py": 614,
+    "hellaswag.py": 1259
+  },
+  "prefix16k_spaces": {
+    "n_vocab": 16384,
+    "python": 16838,
+    "README": 2570,
+    "model.py": 3359,
+    "data.py": 1086,
+    "train.py": 5191,
+    "prepare_data.py": 2739,
+    "modal_app.py": 2433,
+    "sample.py": 669,
+    "hellaswag.py": 1361
+  },
+  "cl_prefix_16384": {
+    "n_vocab": 16384,
+    "python": 13236,
+    "README": 2374,
+    "model.py": 2626,
+    "data.py": 862,
+    "train.py": 4132,
+    "prepare_data.py": 2102,
+    "modal_app.py": 1974,
+    "sample.py": 490,
+    "hellaswag.py": 1050
+  },
+  "cl_prefix_32768": {
+    "n_vocab": 32768,
+    "python": 12220,
+    "README": 2221,
+    "model.py": 2422,
+    "data.py": 792,
+    "train.py": 3810,
+    "prepare_data.py": 1931,
+    "modal_app.py": 1836,
+    "sample.py": 451,
+    "hellaswag.py": 978
+  },
+  "cl_prefix_49152": {
+    "n_vocab": 49152,
+    "python": 11827,
+    "README": 2141,
+    "model.py": 2347,
+    "data.py": 772,
+    "train.py": 3682,
+    "prepare_data.py": 1860,
+    "modal_app.py": 1783,
+    "sample.py": 432,
+    "hellaswag.py": 951
+  }
+}

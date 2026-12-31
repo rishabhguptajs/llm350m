@@ -1,0 +1,82 @@
+{
+  "cosmo-openstax": {
+    "rows": 200,
+    "text": 200,
+    "chat_valid": 0,
+    "sft_fit": 0,
+    "sft_mean_tokens": 0
+  },
+  "numina-tir": {
+    "error": "HTTP Error 404: Not Found"
+  },
+  "omr-tir": {
+    "rows": 200,
+    "text": 200,
+    "chat_valid": 0,
+    "sft_fit": 0,
+    "sft_mean_tokens": 0
+  },
+  "self-oss-instruct": {
+    "rows": 200,
+    "text": 0,
+    "chat_valid": 200,
+    "sft_fit": 200,
+    "sft_mean_tokens": 304
+  },
+  "opc-edu-instruct": {
+    "rows": 200,
+    "text": 0,
+    "chat_valid": 200,
+    "sft_fit": 200,
+    "sft_mean_tokens": 133
+  },
+  "smol-magpie-ultra": {
+    "rows": 200,
+    "text": 0,
+    "chat_valid": 200,
+    "sft_fit": 196,
+    "sft_mean_tokens": 733
+  },
+  "smol-rewrite": {
+    "rows": 200,
+    "text": 0,
+    "chat_valid": 200,
+    "sft_fit": 200,
+    "sft_mean_tokens": 353
+  },
+  "smol-summarize": {
+    "rows": 200,
+    "text": 0,
+    "chat_valid": 200,
+    "sft_fit": 163,
+    "sft_mean_tokens": 298
+  },
+  "everyday-conversations": {
+    "rows": 200,
+    "text": 0,
+    "chat_valid": 178,
+    "sft_fit": 178,
+    "sft_mean_tokens": 216
+  },
+  "smol-constraints": {
+    "rows": 200,
+    "text": 0,
+    "chat_valid": 200,
+    "sft_fit": 200,
+    "sft_mean_tokens": 232
+  },
+  "tulu3-if": {
+    "rows": 200,
+    "text": 0,
+    "chat_valid": 200,
+    "sft_fit": 190,
+    "sft_mean_tokens": 371
+  },
+  "apigen": {
+    "rows": 200,
+    "text": 0,
+    "chat_valid": 200,
+    "sft_fit": 195,
+    "sft_mean_tokens": 545
+  }
+}

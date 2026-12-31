@@ -1,0 +1,9 @@
+torch>=2.5
+numpy
+tiktoken
+huggingface_hub
+pyarrow
+modal
+transformers>=5.0   # export_hf.py, verify_hf.py
+safetensors
+datasets   # only for `prepare_data.py --stream` (local sample)

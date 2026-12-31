@@ -1,0 +1,188 @@
+{
+  "web/fineweb-edu": {
+    "rows": 300,
+    "bytes": 1402651,
+    "cl32k_bytes_per_token": 4.35,
+    "cl32k_tokens_per_row": 1074.9,
+    "gpt2_bytes_per_token": 4.645,
+    "cl100k_bytes_per_token": 4.776,
+    "cl32k_vs_gpt2_pct": 6.8
+  },
+  "web/dclm-baseline": {
+    "rows": 300,
+    "bytes": 1360789,
+    "cl32k_bytes_per_token": 4.174,
+    "cl32k_tokens_per_row": 1086.8,
+    "gpt2_bytes_per_token": 4.305,
+    "cl100k_bytes_per_token": 4.52,
+    "cl32k_vs_gpt2_pct": 3.1
+  },
+  "synth/cosmopedia-v2": {
+    "rows": 300,
+    "bytes": 1087533,
+    "cl32k_bytes_per_token": 4.817,
+    "cl32k_tokens_per_row": 752.6,
+    "gpt2_bytes_per_token": 5.138,
+    "cl100k_bytes_per_token": 5.382,
+    "cl32k_vs_gpt2_pct": 6.7
+  },
+  "textbooks/cosmopedia-openstax": {
+    "rows": 200,
+    "bytes": 793495,
+    "cl32k_bytes_per_token": 4.629,
+    "cl32k_tokens_per_row": 857.1,
+    "gpt2_bytes_per_token": 4.96,
+    "cl100k_bytes_per_token": 5.211,
+    "cl32k_vs_gpt2_pct": 7.2
+  },
+  "textbooks/cosmopedia-stanford": {
+    "rows": 200,
+    "bytes": 957321,
+    "cl32k_bytes_per_token": 4.892,
+    "cl32k_tokens_per_row": 978.5,
+    "gpt2_bytes_per_token": 5.274,
+    "cl100k_bytes_per_token": 5.502,
+    "cl32k_vs_gpt2_pct": 7.8
+  },
+  "math/finemath-4plus": {
+    "rows": 300,
+    "bytes": 1388625,
+    "cl32k_bytes_per_token": 3.354,
+    "cl32k_tokens_per_row": 1380.1,
+    "gpt2_bytes_per_token": 3.384,
+    "cl100k_bytes_per_token": 3.604,
+    "cl32k_vs_gpt2_pct": 0.9
+  },
+  "math/open-web-math": {
+    "rows": 300,
+    "bytes": 2322190,
+    "cl32k_bytes_per_token": 3.397,
+    "cl32k_tokens_per_row": 2278.5,
+    "gpt2_bytes_per_token": 3.434,
+    "cl100k_bytes_per_token": 3.743,
+    "cl32k_vs_gpt2_pct": 1.1
+  },
+  "code/stack-edu-python": {
+    "rows": 1097,
+    "bytes": 4162788,
+    "cl32k_bytes_per_token": 3.79,
+    "cl32k_tokens_per_row": 1001.3,
+    "gpt2_bytes_per_token": 2.222,
+    "cl100k_bytes_per_token": 4.092,
+    "cl32k_vs_gpt2_pct": -41.4
+  },
+  "code/stack-edu-other": {
+    "rows": 1090,
+    "bytes": 4101539,
+    "cl32k_bytes_per_token": 3.723,
+    "cl32k_tokens_per_row": 1010.6,
+    "gpt2_bytes_per_token": 2.332,
+    "cl100k_bytes_per_token": 4.0,
+    "cl32k_vs_gpt2_pct": -37.4
+  },
+  "exercises/opc-synthetic-qa": {
+    "rows": 300,
+    "bytes": 1325713,
+    "cl32k_bytes_per_token": 3.312,
+    "cl32k_tokens_per_row": 1334.1,
+    "gpt2_bytes_per_token": 2.172,
+    "cl100k_bytes_per_token": 3.487,
+    "cl32k_vs_gpt2_pct": -34.4
+  },
+  "exercises/opc-algorithmic": {
+    "rows": 300,
+    "bytes": 180987,
+    "cl32k_bytes_per_token": 3.219,
+    "cl32k_tokens_per_row": 187.4,
+    "gpt2_bytes_per_token": 2.302,
+    "cl100k_bytes_per_token": 3.359,
+    "cl32k_vs_gpt2_pct": -28.5
+  },
+  "program_math/openmathinstruct-1": {
+    "rows": 1774,
+    "bytes": 1102858,
+    "cl32k_bytes_per_token": 3.091,
+    "cl32k_tokens_per_row": 201.1,
+    "gpt2_bytes_per_token": 2.937,
+    "cl100k_bytes_per_token": 3.368,
+    "cl32k_vs_gpt2_pct": -5.0
+  },
+  "chat/smoltalk-magpie-ultra": {
+    "rows": 200,
+    "bytes": 1363093,
+    "convs": 200,
+    "valid_roles": 200,
+    "fit_1025": 27,
+    "median_chat_tokens": 1542.5,
+    "cl32k_bytes_per_token": 4.455,
+    "cl32k_tokens_per_row": 1529.8,
+    "gpt2_bytes_per_token": 4.354,
+    "cl100k_bytes_per_token": 4.802,
+    "cl32k_vs_gpt2_pct": -2.3
+  },
+  "chat/smoltalk-everyday": {
+    "rows": 100,
+    "bytes": 70011,
+    "convs": 100,
+    "valid_roles": 87,
+    "fit_1025": 87,
+    "median_chat_tokens": 212,
+    "cl32k_bytes_per_token": 4.381,
+    "cl32k_tokens_per_row": 159.8,
+    "gpt2_bytes_per_token": 4.46,
+    "cl100k_bytes_per_token": 4.653,
+    "cl32k_vs_gpt2_pct": 1.8
+  },
+  "constraints/smol-constraints": {
+    "rows": 200,
+    "bytes": 211456,
+    "convs": 200,
+    "valid_roles": 200,
+    "fit_1025": 199,
+    "median_chat_tokens": 196.0,
+    "cl32k_bytes_per_token": 4.726,
+    "cl32k_tokens_per_row": 223.7,
+    "gpt2_bytes_per_token": 4.896,
+    "cl100k_bytes_per_token": 5.094,
+    "cl32k_vs_gpt2_pct": 3.6
+  },
+  "constraints/tulu3-personas-if": {
+    "rows": 200,
+    "bytes": 388721,
+    "convs": 200,
+    "valid_roles": 200,
+    "fit_1025": 189,
+    "median_chat_tokens": 327.5,
+    "cl32k_bytes_per_token": 4.384,
+    "cl32k_tokens_per_row": 443.3,
+    "gpt2_bytes_per_token": 4.509,
+    "cl100k_bytes_per_token": 4.983,
+    "cl32k_vs_gpt2_pct": 2.9
+  },
+  "tools/smoltalk-apigen": {
+    "rows": 200,
+    "bytes": 432460,
+    "convs": 200,
+    "valid_roles": 200,
+    "fit_1025": 193,
+    "median_chat_tokens": 529.5,
+    "cl32k_bytes_per_token": 3.964,
+    "cl32k_tokens_per_row": 545.5,
+    "gpt2_bytes_per_token": 3.787,
+    "cl100k_bytes_per_token": 4.145,
+    "cl32k_vs_gpt2_pct": -4.5
+  },
+  "exercises/self-oss-instruct": {
+    "rows": 200,
+    "bytes": 251218,
+    "convs": 200,
+    "valid_roles": 200,
+    "fit_1025": 200,
+    "median_chat_tokens": 291.5,
+    "cl32k_bytes_per_token": 4.03,
+    "cl32k_tokens_per_row": 311.7,
+    "gpt2_bytes_per_token": 3.409,
+    "cl100k_bytes_per_token": 4.229,
+    "cl32k_vs_gpt2_pct": -15.4
+  }
+}

@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+.cache/
+.bench-local/
+.modal.toml
+.DS_Store
+
+# data, checkpoints and exported models live on Modal and the Hugging Face Hub
+/data/
+/runs/
+/sources/
+/models/
+/release/
+*.pt
+*.safetensors
+*.gguf
+*.bin
+
+# live run dashboards and raw Modal logs
+monitor/
+
+# side experiment, not part of the release
+research/seams/

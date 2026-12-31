@@ -1,0 +1,228 @@
+{
+  "retrieved": "2026-12-30",
+  "models": [
+    {
+      "name": "Olmicro-275M (Ai2)",
+      "params_b": 0.2755,
+      "release": "2026-11",
+      "training_tokens_t": 0.623,
+      "variant": "base",
+      "source_url": "https://allenai.org/papers/olmicro",
+      "scores": {
+        "hellaswag": 43.3,
+        "winogrande": 60.1,
+        "gsm8k": 13.2,
+        "math": 5.7,
+        "humaneval": 9.4,
+        "mbpp": 10.5
+      },
+      "notes": "Olmicro tech report Table 17 (per-benchmark base results, final long-context checkpoint), harness olmo-eval / OlmoBaseEval (Ai2's own, NOT lm-eval). MC and BPB tasks scored by log-likelihood; PIQA (53.8) is in the MC letter-choice cluster, not comparable to lm-eval piqa acc, so it is kept out of the score keys. Math and code are pass@1 over several samples at temperature 0.6, top-p 0.6. Shot counts are not given per task in the report. Not stored in the schema keys because they are not the standard task: combined ARC (Easy+Challenge, MC) 47.0; MMLU only as subsets: STEM 33.6, Humanities 38.2, Social Sci 41.4, Other 40.4 (no overall MMLU reported). Hybrid Gated DeltaNet + attention architecture, fully open (data, code, 1,707 checkpoints). Same-harness calibration (Table 17 also lists SmolLM2-360M under olmo-eval): HellaSwag 58.9 vs 54.5 on its own card, WinoGrande 69.3 vs 52.5, PIQA 50.2 vs 71.7, GSM8K 5.4 vs 3.2, so olmo-eval WinoGrande runs ~17 points higher than lighteval/lm-eval style numbers and its PIQA is a letter-choice format near chance for small models."
+    },
+    {
+      "name": "Olmicro-450M (Ai2)",
+      "params_b": 0.4542,
+      "release": "2026-11",
+      "training_tokens_t": 0.954,
+      "variant": "base",
+      "source_url": "https://allenai.org/papers/olmicro",
+      "scores": {
+        "hellaswag": 50.4,
+        "winogrande": 66.0,
+        "gsm8k": 29.4,
+        "math": 11.5,
+        "humaneval": 16.2,
+        "mbpp": 17.9
+      },
+      "notes": "Same source and caveats as Olmicro-275M (Table 17, olmo-eval / OlmoBaseEval, PIQA 59.8 in MC format, kept out of score keys, math/code pass@1 sampled at T=0.6). Not in schema keys: combined ARC (MC) 56.8; MMLU subsets: STEM 38.4, Humanities 44.3, Social Sci 48.1, Other 46.2. Same-harness calibration (Table 17 also lists SmolLM2-360M under olmo-eval): HellaSwag 58.9 vs 54.5 on its own card, WinoGrande 69.3 vs 52.5, PIQA 50.2 vs 71.7, GSM8K 5.4 vs 3.2, so olmo-eval WinoGrande runs ~17 points higher than lighteval/lm-eval style numbers and its PIQA is a letter-choice format near chance for small models."
+    },
+    {
+      "name": "MobileLLM-Flash-350M (Meta)",
+      "params_b": 0.35,
+      "release": "2026-03",
+      "training_tokens_t": null,
+      "variant": "base",
+      "source_url": "https://arxiv.org/html/2603.15954v1",
+      "scores": {
+        "arc_easy": 63.26,
+        "arc_challenge": 38.89,
+        "hellaswag": 49.16,
+        "piqa": 70.08,
+        "winogrande": 56.09,
+        "boolq": 62.39
+      },
+      "notes": "MobileLLM-Flash paper Table 6 (pre-trained models). Shots per paper text: HellaSwag, BoolQ, PIQA, WinoGrande, ARC-e 0-shot; ARC-Challenge 25-shot. Metric described only as 'character-level accuracy' (acc vs acc_norm not stated). Training tokens not given as a single total (500B tokens of KD continued pretraining from a searched candidate), so left null. Release month is the arXiv date; the paper says weights are released but no Hugging Face repo was found, so weight availability is unverified."
+    },
+    {
+      "name": "Qwen3.5-0.8B (Alibaba)",
+      "params_b": 0.8,
+      "release": "2026-02",
+      "training_tokens_t": null,
+      "variant": "instruct",
+      "source_url": "https://arxiv.org/html/2609.20751v1",
+      "scores": {
+        "mmlu": 50.31,
+        "gsm8k": 34.95,
+        "math": 17.0,
+        "humaneval": 22.56,
+        "mbpp": 17.4
+      },
+      "notes": "THIRD-PARTY numbers: dQwen3.5 paper (UT Austin, Sep 2026) Table 2, autoregressive baseline checkpoint 'Qwen/Qwen3.5-0.8B' (the post-trained repo; a separate -Base repo exists, so labelled instruct). Their setup (Table 6, lm-eval-style tasks in a re-implemented harness): MMLU 5-shot answer-token likelihood; GSM8K gsm8k_cot 8-shot exact match; MATH = MATH-500 (minerva_math500) 4-shot symbolic equivalence; HumanEval 0-shot pass@1 (HumanEval+ 20.73); MBPP 3-shot pass@1 (MBPP+ 24.07). Official Qwen card reports none of our suite (only MMLU-Pro 29.7 / MMLU-Redux 48.5 non-thinking). Vision-language model; ~0.9B with vision tower, ~0.77B text. Release month from the HF card citation."
+    },
+    {
+      "name": "Granite-4.0-350M (IBM)",
+      "params_b": 0.35,
+      "release": "2025-10",
+      "training_tokens_t": 14.5,
+      "variant": "base",
+      "source_url": "https://huggingface.co/ibm-granite/granite-4.0-h-350m-base",
+      "scores": {
+        "mmlu": 33.08,
+        "gsm8k": 24.11,
+        "math": 9.96,
+        "humaneval": 32,
+        "mbpp": 45
+      },
+      "notes": "Base-model table on the Granite 4.0 nano base card, '350M Dense' (plain transformer) column. MMLU 5-shot; GSM8K 8-shot; math = Minerva Math 4-shot (not MATH-500); HumanEval pass@1 (32; 34.6 with StarCoder prompt; HumanEval+ 29); MBPP pass@1 (MBPP+ 38). Training tokens: card says ~15T, stage breakdown 10T+2T+2T+0.5T = 14.5T. Hybrid sibling Granite-4.0-H-350M (0.34B) on the same card: MMLU 36.07, GSM8K 24.41, Minerva Math 11.5, HumanEval 34, MBPP 17."
+    },
+    {
+      "name": "Granite-4.0-350M (IBM)",
+      "params_b": 0.35,
+      "release": "2025-10",
+      "training_tokens_t": 14.5,
+      "variant": "instruct",
+      "source_url": "https://huggingface.co/ibm-granite/granite-4.0-350m",
+      "scores": {
+        "mmlu": 35.01,
+        "gsm8k": 30.71,
+        "math": 13.04,
+        "humaneval": 39,
+        "mbpp": 48
+      },
+      "notes": "Instruct-model table on the Granite 4.0 350M card, '350M Dense' column. MMLU 5-shot; GSM8K 8-shot; math = Minerva Math 0-shot CoT; HumanEval pass@1 (HumanEval+ 37); MBPP pass@1 (MBPP+ 38). Also IFEval avg 55.4."
+    },
+    {
+      "name": "MobileLLM-Pro (Meta)",
+      "params_b": 1.084,
+      "release": "2025-10",
+      "training_tokens_t": 1.64,
+      "variant": "base",
+      "source_url": "https://huggingface.co/facebook/MobileLLM-Pro-base/blob/main/README.md",
+      "scores": {
+        "arc_easy": 76.28,
+        "arc_challenge": 52.62,
+        "hellaswag": 67.11,
+        "piqa": 76.55,
+        "winogrande": 62.83,
+        "boolq": 76.24,
+        "openbookqa": 43.6
+      },
+      "notes": "Base model card table, full-precision (bf16) 'P1 (FP)' column. Card gives no shot counts or acc/acc_norm; the related MobileLLM-Flash paper uses 0-shot for most of these and 25-shot ARC-c with the same comparison numbers, so likely the same setup (unconfirmed). Card says pre-training used ~1,640B tokens ('less than 2T'). Non-commercial FAIR research license."
+    },
+    {
+      "name": "Gemma-3-270M (Google)",
+      "params_b": 0.268,
+      "release": "2025-08",
+      "training_tokens_t": 6.0,
+      "variant": "base",
+      "source_url": "https://huggingface.co/google/gemma-3-270m",
+      "scores": {
+        "arc_easy": 57.7,
+        "arc_challenge": 29.0,
+        "hellaswag": 40.9,
+        "piqa": 67.7,
+        "winogrande": 52.0,
+        "boolq": 61.4
+      },
+      "notes": "Gemma 3 PT 270M table on the model card. HellaSwag 10-shot; BoolQ 0-shot; PIQA 0-shot; ARC-c 25-shot; ARC-e 0-shot; WinoGrande 5-shot; metric not stated. No MMLU/GSM8K/code reported for 270M. ~170M of the 270M params are embeddings (per Google launch blog, 2025-08-14)."
+    },
+    {
+      "name": "Gemma-3-270M-IT (Google)",
+      "params_b": 0.268,
+      "release": "2025-08",
+      "training_tokens_t": 6.0,
+      "variant": "instruct",
+      "source_url": "https://huggingface.co/google/gemma-3-270m",
+      "scores": {
+        "arc_challenge": 28.2,
+        "hellaswag": 37.7,
+        "piqa": 66.2,
+        "winogrande": 52.3
+      },
+      "notes": "Gemma 3 IT 270M table on the model card, all 0-shot: HellaSwag, PIQA, ARC-c, WinoGrande. Also BIG-Bench Hard (few-shot) 26.7, IFEval 51.2."
+    },
+    {
+      "name": "Qwen3-0.6B-Base (Alibaba)",
+      "params_b": 0.6,
+      "release": "2025-04",
+      "training_tokens_t": 36.0,
+      "variant": "base",
+      "source_url": "https://arxiv.org/html/2505.09388v1",
+      "scores": {
+        "mmlu": 52.81,
+        "gsm8k": 59.59,
+        "math": 32.44,
+        "mbpp": 36.6,
+        "arc_easy": 58.08,
+        "arc_challenge": 38.57,
+        "hellaswag": 53.8,
+        "piqa": 69.86,
+        "winogrande": 58.88,
+        "boolq": 69.39
+      },
+      "notes": "MIXED SOURCES. From the Qwen3 Technical Report Table 8 (official, base models): MMLU 5-shot; GSM8K 4-shot CoT; MATH 4-shot CoT (full MATH, not MATH-500); MBPP 3-shot. HumanEval is not reported separately (EvalPlus avg of HumanEval/MBPP/+ variants, 0-shot, = 36.23), so humaneval is omitted. From the MobileLLM-Flash paper Table 6 (third-party, https://arxiv.org/html/2603.15954v1): ARC-e, HellaSwag, PIQA, WinoGrande, BoolQ 0-shot; ARC-c 25-shot. 36T tokens is the family-wide figure."
+    },
+    {
+      "name": "Gemma-3-1B (Google)",
+      "params_b": 1.0,
+      "release": "2025-03",
+      "training_tokens_t": 2.0,
+      "variant": "base",
+      "source_url": "https://huggingface.co/google/gemma-3-1b-pt",
+      "scores": {
+        "arc_easy": 73.0,
+        "arc_challenge": 38.4,
+        "hellaswag": 62.3,
+        "piqa": 73.8,
+        "winogrande": 58.2,
+        "boolq": 63.2,
+        "mmlu": 26.26,
+        "gsm8k": 2.2,
+        "math": 3.66,
+        "mbpp": 9.2
+      },
+      "notes": "MIXED SOURCES. Official PT card (same values in Gemma 3 tech report Table 9): HellaSwag 10-shot; BoolQ 0-shot; PIQA 0-shot; ARC-c 25-shot; ARC-e 0-shot; WinoGrande 5-shot. Google does not report MMLU/GSM8K/MATH/code for 1B PT; those four come from Qwen3 Technical Report Table 8 (third-party for Gemma, https://arxiv.org/html/2505.09388v1): MMLU 5-shot, GSM8K 4-shot CoT, MATH 4-shot CoT, MBPP 3-shot."
+    },
+    {
+      "name": "Gemma-3-1B-IT (Google)",
+      "params_b": 1.0,
+      "release": "2025-03",
+      "training_tokens_t": 2.0,
+      "variant": "instruct",
+      "source_url": "https://arxiv.org/html/2503.19786v1",
+      "scores": {
+        "mmlu": 38.8,
+        "gsm8k": 62.8,
+        "math": 48.0,
+        "humaneval": 41.5,
+        "mbpp": 35.2
+      },
+      "notes": "Gemma 3 Technical Report Table 18 (IT models), shots from Table 21: MMLU 0-shot; GSM8K 0-shot; MATH 0-shot (full MATH); HumanEval 0-shot pass@1; MBPP 3-shot. Also MMLU-Pro 14.7, IFEval 80.2, BBH 39.1."
+    },
+    {
+      "name": "SmolLM2-360M (Hugging Face)",
+      "params_b": 0.362,
+      "release": "2024-11",
+      "training_tokens_t": 4.0,
+      "variant": "base",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M",
+      "scores": {
+        "hellaswag": 54.5,
+        "piqa": 71.7,
+        "winogrande": 52.5,
+        "openbookqa": 37.4,
+        "gsm8k": 3.2
+      },
+      "notes": "Base model table on the HF card, evaluated with lighteval (not lm-eval), zero-shot except GSM8K 5-shot. Not in schema keys: 'ARC (Average)' of Easy+Challenge = 53.0; 'MMLU (cloze)' = 35.8 (cloze/RC format, not 5-shot multiple-choice MMLU, so not stored as mmlu). Included as the canonical fully-open model at our 350M size even though it predates 2025."
+    }
+  ]
+}

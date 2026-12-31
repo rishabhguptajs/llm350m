@@ -16,7 +16,7 @@ Run `python3 budget.py` locally to inspect the allocation, timeouts and cost cal
 
 The plan allocates $24.70, including $1.42 for SFT. The $3.32 interruption reserve and $1.98 buffer are unavailable to jobs. Base training has a four-hour window and SFT has a 17-minute window, each including a three-minute allowance for saving. No stage can request extra hours or draw from another stage.
 
-Before each paid command, check the remaining credits, accumulated usage, and [Modal billing limits](https://modal.com/docs/guide/budgets). Confirm the expected cost and obtain approval separately. For a dedicated unused workspace with the full credits, use a workspace usage limit no higher than the planned allocation and a zero out-of-pocket spend limit. Existing usage and other jobs count too. Startup, image building, storage, extra containers and timeout overrun can incur costs outside the Python timer.
+Check your Modal usage and [billing limits](https://modal.com/docs/guide/budgets) before paid runs.
 
 Each stage is reserved once in this Modal environment. A failed invocation retains its reservation. The guard runs inside the worker, so even a rejected invocation can incur startup costs. Review usage before authorizing any replacement. Keep the budget records in the Dict and Volume intact.
 
@@ -113,14 +113,15 @@ python hellaswag.py --ckpt runs/check/final_model.pt --data hellaswag_val.jsonl
 
 ## Modal launch order
 
-Each invocation needs its own cost review and approval. These are separate steps. Never launch them as a batch.
+Run the stages in this order, one at a time.
 
 | Stage | Input and result |
 |---|---|
 | `prepare_data_retry2` | Two earlier prep attempts failed and keep their records. CPU only, 8 cores for up to 98 minutes. Collection stops at half time and keeps what it has. Collects 3.0B pretraining and 25M SFT slot tokens into `/vol/data/mixed-v1`. Needs a Modal secret named `huggingface-secret` with key `HF_TOKEN`. Refuses to start if the folder exists. |
-| `smoke_test` | Pilot on the mixed shards. Inspect loss, memory, throughput and actual charges before training. |
-| `train` | Use detached mode after approval. Requires a matching pilot microbatch and manifest. Writes `/vol/runs/349m`. |
+| `smoke_test` | Short run on the mixed shards to check loss, memory and throughput before training. |
+| `train` | Run with `--detach`. Requires a matching pilot microbatch and manifest. Writes `/vol/runs/349m`. |
 | `sft` | Requires completed base weights and the SFT split. Writes `/vol/runs/349m-sft`. |
-| `eval_hellaswag`, `generate` | Default to the base checkpoint. Use run name `349m-sft` for the instruction model. |
+| `eval_base`, `eval_sft` | lm-eval benchmark suite for each model. |
+| `generate` | Samples from the base checkpoint. Use run name `349m-sft` for the chat model. |
 
-The CLI target format is `modal run modal_app.py::stage_name`. A preemption restart of the same training or SFT call reuses the original deadline. Other stages stop after an interruption. Review billing before replacing a failed job.
+The CLI target format is `modal run modal_app.py::stage_name`. A preemption restart of the same training or SFT call reuses the original deadline. Other stages stop after an interruption.

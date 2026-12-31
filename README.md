@@ -35,7 +35,7 @@ For the base model use `rishabhguptajs/llm350m-base` and plain text prompts (`to
 With Ollama:
 
 ```bash
-ollama run hf.co/rishabhguptajs/llm350m-sft-GGUF
+ollama run hf.co/rishabhguptajs/llm350m-sft-GGUF:Q8_0
 ```
 
 With this repo's own code (the original `.pt` checkpoints are in the Hugging Face repos too):
@@ -74,7 +74,7 @@ Everything ran on Modal. Costs are estimates from Modal list prices.
 - **Data mix:** the first 80% of training used a "foundation" mix: web 46%, code 18%, synthetic textbooks 12%, math 8%, textbooks 7%, math with code 5%, chat 2%, code exercises 2%. The last 20% switched to an "annealing" mix with more code exercises, math and chat. Sources and licenses are in [DATA_CREDITS.md](DATA_CREDITS.md).
 - **SFT:** assistant tokens only, LR 3e-5, chat 45%, code instructions 20%, math with code 15%, instruction following 8%, tool calls 7%, plain-text replay 5%.
 - **Loss:** final pretraining validation loss 2.143, final SFT validation loss 1.355. Full curves are in [logs/](logs/).
-- The checkpoint from just before the decay phase (`pre_decay.pt`, step 3,507, with optimizer state) is on the base model repo, so anyone can continue pretraining from it.
+- The checkpoint from just before the decay phase (`pre_decay.pt`, step 3,507) is on the base model repo. It holds the weights and the AdamW state, so you can load both into your own training loop and keep pretraining on new data without re-warming. (The repo's `--resume_from` only accepts the original packed data, which is not published.)
 
 ## Benchmarks
 
@@ -116,7 +116,7 @@ This is a small model trained on very little data. It writes fluent text but get
 | `modal_app.py`, `budget.py` | Modal jobs with a hard per-stage budget |
 | `eval_suite.py`, `evaluate.py`, `hellaswag.py` | Benchmarks |
 | `sample.py`, `chat.py` | Generation and a terminal chat |
-| `export_hf.py`, `verify_hf.py` | Converts checkpoints to Hugging Face Llama format and checks the result matches the original |
+| `export_hf.py`, `verify_hf.py`, `export_gguf.py` | Converts checkpoints to Hugging Face Llama format and checks the result matches the original |
 | `release.py`, `upload_hf.py` | Modal jobs that filled the missing benchmarks, exported both models and push them to the Hub |
 | `hf/`, `space/` | Model cards for the Hub repos and the Gradio demo |
 | `bench_card.py`, `report.py` | Benchmark image and HTML report |

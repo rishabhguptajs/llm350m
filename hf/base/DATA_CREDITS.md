@@ -1,6 +1,6 @@
 # Training data credits
 
-llm350m was trained only on public datasets from the Hugging Face Hub. `collect.py` pins every source to the revision below. Row counts are the rows actually written after filtering; the full record is in [logs/data_provenance.json](logs/data_provenance.json).
+llm350m was trained only on public datasets from the Hugging Face Hub. `collect.py` pins every source to the revision below. Row counts are the rows actually written after filtering; the full record is in [logs/data_provenance.json](https://github.com/rishabhguptajs/llm350m/blob/main/logs/data_provenance.json).
 
 All filtering happened before training: rows were dropped if they shared a 13-word span with the GSM8K, MATH, MATH-500, HumanEval, MBPP or HellaSwag evaluation sets, failed format checks, or were exact duplicates.
 
@@ -11,7 +11,7 @@ All filtering happened before training: rows were dropped if they shared a 13-wo
 | [HuggingFaceFW/fineweb-edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) @ `87f0914` | sample-10BT | ODC-By 1.0 | 1,476,899 |
 | [HuggingFaceTB/smollm-corpus](https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus) @ `3ba9d60` | cosmopedia-v2 | ODC-By 1.0 | 562,386 |
 | [HuggingFaceTB/cosmopedia](https://huggingface.co/datasets/HuggingFaceTB/cosmopedia) @ `0ae6ec6` | openstax, stanford, khanacademy | Apache 2.0 | 276,575 |
-| [common-pile/stackv2_edu_filtered](https://huggingface.co/datasets/common-pile/stackv2_edu_filtered) @ `c354dbe` | edu score 3+, 15 languages | per file, Blue Oak certified permissive licenses | 736,424 |
+| [common-pile/stackv2_edu_filtered](https://huggingface.co/datasets/common-pile/stackv2_edu_filtered) @ `c354dbe` | edu score 3+, 14 languages | per file, Blue Oak certified permissive licenses | 736,424 |
 | [OpenCoder-LLM/opc-annealing-corpus](https://huggingface.co/datasets/OpenCoder-LLM/opc-annealing-corpus) @ `078e4bc` | algorithmic, synthetic QA, snippets | ODC-By 1.0 | 318,773 |
 | [HuggingFaceTB/finemath](https://huggingface.co/datasets/HuggingFaceTB/finemath) @ `e92b25a` | finemath-4plus | ODC-By 1.0 | 220,367 |
 | [nvidia/OpenMathReasoning](https://huggingface.co/datasets/nvidia/OpenMathReasoning) @ `d3d0866` | tir | CC-BY 4.0 | 30,779 |

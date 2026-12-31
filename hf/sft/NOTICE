@@ -1,0 +1,7 @@
+llm350m
+Copyright 2026 Rishabh Gupta
+
+This product includes a tokenizer rank table derived from tiktoken (cl100k_base),
+Copyright (c) 2022 OpenAI, Shantanu Jain, licensed under the MIT License (see TIKTOKEN-LICENSE.txt).
+
+The model weights were trained on third-party datasets listed in DATA_CREDITS.md.

@@ -1,0 +1,2 @@
+{{- range .Messages }}<|{{ .Role }}|>
+{{ .Content }}<|endoftext|>{{ end }}<|assistant|>

@@ -65,7 +65,6 @@ def main():
     tok = AutoTokenizer.from_pretrained(a.hf)
     hf = AutoModelForCausalLM.from_pretrained(a.hf, dtype=torch.float32).eval()
 
-    # 1. tokenizer
     n = 0
     for t in corpus():
         # HF tokenizers turn the literal text <|endoftext|> into the special token, like tiktoken with allowed_special
@@ -81,7 +80,6 @@ def main():
         fails.append("special token <|endoftext|> not mapped to 32767")
     print(f"1. tokenizer: {len(corpus())} texts, {n:,} tokens compared")
 
-    # 2. chat template
     if a.chat:
         for m in CHATS:
             want = chat_tokens(enc, m, prompt=True)[0]
@@ -96,7 +94,6 @@ def main():
                 fails.append(f"chat template (training form) differs for {m[-1]['content'][:30]!r}")
         print(f"2. chat template: {len(CHATS)} conversations")
 
-    # 3. logits and 4. greedy text
     worst = 0.0
     with torch.no_grad():
         for prompt in PROMPTS + ([tok.apply_chat_template(CHATS[0], add_generation_prompt=True, tokenize=False)]

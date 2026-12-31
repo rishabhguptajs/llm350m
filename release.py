@@ -60,3 +60,24 @@ def export():
         report[name] = "passed" if r.returncode == 0 else "FAILED"
         vol.commit()
     return report
+
+
+@app.function(image=export_image, timeout=10 * 60, volumes={VOL: vol}, **CPU)
+def inspect_checkpoints():
+    """Everything in the published .pt files that is not a tensor, and whether they load with weights_only."""
+    import torch
+    for run, name in [("349m", "final_model.pt"), ("349m", "pre_decay.pt"), ("349m-sft", "final_model.pt")]:
+        path = f"{RUNS_DIR}/{run}/{name}"
+        try:
+            ck = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+        except Exception as e:
+            print(path, "weights_only load FAILED:", e)
+            continue
+        print(f"\n{path}: keys {list(ck)}")
+        for k, v in ck.items():
+            if k in ("model", "optimizer"):
+                print(f"  {k}: {len(v) if hasattr(v, '__len__') else type(v).__name__} entries")
+                if k == "optimizer":
+                    print("   param_groups:", [{a: b for a, b in g.items() if a != 'params'} for g in v["param_groups"]])
+            else:
+                print(f"  {k}: {v!r}"[:1500])

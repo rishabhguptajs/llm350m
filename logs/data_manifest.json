@@ -1,0 +1,171 @@
+{
+  "format": 1,
+  "tokenizer": "cl32k-v1",
+  "ranks": "cef49320b5d32e57bfcd53e567c099b935104d24b7f8cb7fc1f76f64e5c793cc",
+  "seq_len": 1024,
+  "seed": 1234,
+  "phases": {
+    "foundation": {
+      "rows": 2343700,
+      "targets": 2399948800,
+      "sha256": "d7db41b657191222cc54aa71a49a5792a05f3f24f49d71d6818361ca454ace66",
+      "weights": {
+        "web": 46,
+        "synth": 12,
+        "textbooks": 7,
+        "code": 18,
+        "exercises": 2,
+        "math": 8,
+        "program_math": 5,
+        "chat": 2
+      },
+      "sources": {
+        "web": {
+          "records": 1009643,
+          "rows": 1078102,
+          "duplicates": 4150
+        },
+        "synth": {
+          "records": 369434,
+          "rows": 281244,
+          "duplicates": 1428
+        },
+        "textbooks": {
+          "records": 177598,
+          "rows": 164059,
+          "duplicates": 865
+        },
+        "code": {
+          "records": 438651,
+          "rows": 421866,
+          "duplicates": 12
+        },
+        "exercises": {
+          "records": 155986,
+          "rows": 46874,
+          "duplicates": 744
+        },
+        "math": {
+          "records": 128110,
+          "rows": 187496
+        },
+        "program_math": {
+          "records": 21910,
+          "rows": 117185
+        },
+        "chat": {
+          "records": 39229,
+          "rows": 46874
+        }
+      }
+    },
+    "anneal": {
+      "rows": 585900,
+      "targets": 599961600,
+      "sha256": "7da3ad73f73054c8b1e8fc19f6a512e8eea87d64ee562e29186dcc316d9e3a59",
+      "weights": {
+        "web": 22,
+        "synth": 8,
+        "textbooks": 5,
+        "code": 18,
+        "exercises": 15,
+        "math": 10,
+        "program_math": 12,
+        "chat": 10
+      },
+      "sources": {
+        "web": {
+          "records": 118293,
+          "rows": 128898,
+          "duplicates": 1029
+        },
+        "synth": {
+          "records": 61710,
+          "rows": 46872,
+          "duplicates": 462
+        },
+        "textbooks": {
+          "records": 31977,
+          "rows": 29295,
+          "duplicates": 340
+        },
+        "code": {
+          "records": 109442,
+          "rows": 105462,
+          "duplicates": 10
+        },
+        "exercises": {
+          "records": 297026,
+          "rows": 87885,
+          "duplicates": 1448
+        },
+        "math": {
+          "records": 39796,
+          "rows": 58590
+        },
+        "program_math": {
+          "records": 12752,
+          "rows": 70308
+        },
+        "chat": {
+          "records": 47530,
+          "rows": 58590
+        }
+      }
+    },
+    "sft": {
+      "rows": 24400,
+      "targets": 14442289,
+      "sha256": "c2b8df945992aaa3d4884970b2639b8bbadd2037f5f50bad4798f13bc2f27e16",
+      "weights": {
+        "chat": 45,
+        "exercises": 20,
+        "program_math": 15,
+        "constraints": 8,
+        "tools": 7,
+        "replay": 5
+      },
+      "sources": {
+        "chat": {
+          "records": 13699,
+          "rows": 10980
+        },
+        "exercises": {
+          "records": 20373,
+          "rows": 4880,
+          "duplicates": 137
+        },
+        "program_math": {
+          "records": 4646,
+          "rows": 3660
+        },
+        "constraints": {
+          "records": 5801,
+          "rows": 1952,
+          "duplicates": 6
+        },
+        "tools": {
+          "records": 2238,
+          "rows": 1708
+        },
+        "replay": {
+          "records": 1117,
+          "rows": 1220,
+          "duplicates": 19
+        }
+      }
+    }
+  },
+  "validation": {
+    "pretrain": {
+      "rows": 1959,
+      "targets": 2006016,
+      "sha256": "81b21e05133cefd3db8d1346b0d6771dc4233ec76bf7a43c54ae7aa0ec698ad2"
+    },
+    "sft": {
+      "rows": 459,
+      "targets": 251911,
+      "sha256": "40401425a30f78e6c1187225de28939ce6680ecda14b20780c887ef73528014a"
+    }
+  }
+}

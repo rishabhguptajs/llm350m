@@ -1,0 +1,848 @@
+{
+  "collector": 1,
+  "tokens": 3000000000,
+  "sft_unique": 25000000,
+  "groups": {
+    "foundation": 23437,
+    "anneal": 5859,
+    "sft": 244
+  },
+  "seconds": 549,
+  "outputs": {
+    "anneal/chat": 75051,
+    "anneal/code": 146237,
+    "anneal/exercises": 120659,
+    "anneal/math": 52280,
+    "anneal/program_math": 64099,
+    "anneal/synth": 80461,
+    "anneal/textbooks": 42070,
+    "anneal/web": 155810,
+    "foundation/chat": 61707,
+    "foundation/code": 589797,
+    "foundation/exercises": 197990,
+    "foundation/math": 167987,
+    "foundation/program_math": 97928,
+    "foundation/synth": 481617,
+    "foundation/textbooks": 234358,
+    "foundation/web": 1318696,
+    "sft/chat": 23994,
+    "sft/constraints": 8933,
+    "sft/exercises": 30131,
+    "sft/program_math": 7736,
+    "sft/replay": 1532,
+    "sft/tools": 3764,
+    "val/pretrain": 2037,
+    "val/sft": 974
+  },
+  "shortfall": {},
+  "coverage": {
+    "anneal/chat": 1.3,
+    "anneal/code": 1.3,
+    "anneal/exercises": 1.3,
+    "anneal/math": 1.3,
+    "anneal/program_math": 1.3,
+    "anneal/synth": 1.3,
+    "anneal/textbooks": 1.3,
+    "anneal/web": 1.3,
+    "foundation/chat": 1.3,
+    "foundation/code": 1.3,
+    "foundation/exercises": 1.3,
+    "foundation/math": 1.3,
+    "foundation/program_math": 1.3,
+    "foundation/synth": 1.3,
+    "foundation/textbooks": 1.3,
+    "foundation/web": 1.3,
+    "sft/chat": 1.2,
+    "sft/constraints": 1.2,
+    "sft/exercises": 1.2,
+    "sft/program_math": 1.2,
+    "sft/replay": 1.302,
+    "sft/tools": 1.2,
+    "val/pretrain": 1.327,
+    "val/sft": 1.205
+  },
+  "sources": {
+    "apigen": {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "license": "CC-BY-4.0 (xLAM origin, see SmolTalk card)",
+      "rows_read": 3952,
+      "dropped": {
+        "no_matching_output": 129,
+        "benchmark_overlap": 11
+      },
+      "written": {
+        "val/sft": 48,
+        "sft/tools": 3764
+      },
+      "tokens_est": {
+        "val/sft": 27219,
+        "sft/tools": 2100909
+      },
+      "files": {
+        "data/apigen-80k/train-00000-of-00001.parquet": 3952
+      },
+      "errors": []
+    },
+    "cosmo-khanacademy": {
+      "repo": "HuggingFaceTB/cosmopedia",
+      "revision": "0ae6ec63f91742bd2d1eaef4f02232c55d719385",
+      "license": "Apache-2.0",
+      "rows_read": 20206,
+      "dropped": {
+        "benchmark_overlap": 156
+      },
+      "written": {
+        "val/pretrain": 11,
+        "anneal/textbooks": 3254,
+        "foundation/textbooks": 16785
+      },
+      "tokens_est": {
+        "val/pretrain": 8613,
+        "anneal/textbooks": 2342304,
+        "foundation/textbooks": 13117141
+      },
+      "files": {
+        "data/khanacademy/train-00000-of-00001.parquet": 20206
+      },
+      "errors": []
+    },
+    "cosmo-openstax": {
+      "repo": "HuggingFaceTB/cosmopedia",
+      "revision": "0ae6ec63f91742bd2d1eaef4f02232c55d719385",
+      "license": "Apache-2.0",
+      "rows_read": 93150,
+      "dropped": {
+        "benchmark_overlap": 184
+      },
+      "written": {
+        "val/pretrain": 45,
+        "anneal/textbooks": 14029,
+        "foundation/textbooks": 78892
+      },
+      "tokens_est": {
+        "val/pretrain": 40979,
+        "anneal/textbooks": 11711170,
+        "foundation/textbooks": 65582579
+      },
+      "files": {
+        "data/openstax/train-00000-of-00002.parquet": 63166,
+        "data/openstax/train-00001-of-00002.parquet": 29984
+      },
+      "errors": []
+    },
+    "cosmo-stanford": {
+      "repo": "HuggingFaceTB/cosmopedia",
+      "revision": "0ae6ec63f91742bd2d1eaef4f02232c55d719385",
+      "license": "Apache-2.0",
+      "rows_read": 163581,
+      "dropped": {
+        "benchmark_overlap": 22
+      },
+      "written": {
+        "val/pretrain": 91,
+        "anneal/textbooks": 24787,
+        "foundation/textbooks": 138681
+      },
+      "tokens_est": {
+        "val/pretrain": 88598,
+        "anneal/textbooks": 24982999,
+        "foundation/textbooks": 139909868
+      },
+      "files": {
+        "data/stanford/train-00000-of-00013.parquet": 78464,
+        "data/stanford/train-00001-of-00013.parquet": 78464,
+        "data/stanford/train-00002-of-00013.parquet": 6653
+      },
+      "errors": []
+    },
+    "cosmopedia-v2": {
+      "repo": "HuggingFaceTB/smollm-corpus",
+      "revision": "3ba9d605774198c5868892d7a8deda78031a781f",
+      "license": "ODC-By 1.0",
+      "rows_read": 562574,
+      "dropped": {
+        "benchmark_overlap": 188
+      },
+      "written": {
+        "val/pretrain": 308,
+        "anneal/synth": 80461,
+        "foundation/synth": 481617
+      },
+      "tokens_est": {
+        "val/pretrain": 234645,
+        "anneal/synth": 62457829,
+        "foundation/synth": 374758443
+      },
+      "files": {
+        "cosmopedia-v2/train-00000-of-00104.parquet": 281263,
+        "cosmopedia-v2/train-00001-of-00104.parquet": 281311
+      },
+      "errors": []
+    },
+    "everyday-conversations": {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "license": "Apache-2.0",
+      "rows_read": 1435,
+      "dropped": {
+        "no_matching_output": 162
+      },
+      "written": {
+        "val/sft": 17,
+        "sft/chat": 1256
+      },
+      "tokens_est": {
+        "val/sft": 3476,
+        "sft/chat": 270134
+      },
+      "files": {
+        "data/everyday-conversations/train-00000-of-00001.parquet": 1435
+      },
+      "errors": []
+    },
+    "finemath-4plus": {
+      "repo": "HuggingFaceTB/finemath",
+      "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+      "license": "ODC-By 1.0",
+      "rows_read": 223206,
+      "dropped": {
+        "benchmark_overlap": 2839
+      },
+      "written": {
+        "val/pretrain": 100,
+        "anneal/math": 52280,
+        "foundation/math": 167987
+      },
+      "tokens_est": {
+        "val/pretrain": 158098,
+        "anneal/math": 78072740,
+        "foundation/math": 249840798
+      },
+      "files": {
+        "finemath-4plus/train-00000-of-00064.parquet": 104680,
+        "finemath-4plus/train-00002-of-00064.parquet": 7426,
+        "finemath-4plus/train-00001-of-00064.parquet": 104680,
+        "finemath-4plus/train-00003-of-00064.parquet": 6420
+      },
+      "errors": []
+    },
+    "fineweb-edu": {
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "license": "ODC-By 1.0",
+      "rows_read": 1477178,
+      "dropped": {
+        "benchmark_overlap": 279
+      },
+      "written": {
+        "val/pretrain": 861,
+        "sft/replay": 1532,
+        "anneal/web": 155810,
+        "foundation/web": 1318696
+      },
+      "tokens_est": {
+        "val/pretrain": 904158,
+        "sft/replay": 1627622,
+        "anneal/web": 171772654,
+        "foundation/web": 1436574298
+      },
+      "files": {
+        "sample/10BT/000_00000.parquet": 368144,
+        "sample/10BT/001_00000.parquet": 370355,
+        "sample/10BT/002_00000.parquet": 367678,
+        "sample/10BT/003_00000.parquet": 371001
+      },
+      "errors": []
+    },
+    "numina-tir": {
+      "repo": "AI-MO/NuminaMath-TIR",
+      "revision": "77a91d7b7a1a98ac4b1beb7d86c09d156b935dcd",
+      "license": "Apache-2.0",
+      "rows_read": 49604,
+      "dropped": {
+        "benchmark_overlap": 1641
+      },
+      "written": {
+        "val/pretrain": 14,
+        "val/sft": 96,
+        "anneal/program_math": 14098,
+        "sft/program_math": 7736,
+        "foundation/program_math": 26019
+      },
+      "tokens_est": {
+        "val/pretrain": 11980,
+        "val/sft": 56920,
+        "anneal/program_math": 11242346,
+        "sft/program_math": 4502220,
+        "foundation/program_math": 18738019
+      },
+      "files": {
+        "data/train-00000-of-00001.parquet": 49604
+      },
+      "errors": []
+    },
+    "omi1": {
+      "repo": "nvidia/OpenMathInstruct-1",
+      "revision": "4627efae6bd2ddcebb8acac00d513ffd8e00775c",
+      "license": "NVIDIA license (see card)",
+      "rows_read": 1476578,
+      "dropped": {
+        "benchmark_overlap": 39710,
+        "cap": 1345686
+      },
+      "written": {
+        "val/pretrain": 39,
+        "anneal/program_math": 38449,
+        "foundation/program_math": 52694
+      },
+      "tokens_est": {
+        "val/pretrain": 7927,
+        "anneal/program_math": 7494805,
+        "foundation/program_math": 12492085
+      },
+      "files": {
+        "correct_solutions/train.jsonl": 1476578
+      },
+      "errors": []
+    },
+    "omr-tir": {
+      "repo": "nvidia/OpenMathReasoning",
+      "revision": "d3d08664755704f422af97d43a7ff0ded4bd95df",
+      "license": "CC-BY-4.0",
+      "rows_read": 33331,
+      "dropped": {
+        "benchmark_overlap": 2552
+      },
+      "written": {
+        "val/pretrain": 12,
+        "anneal/program_math": 11552,
+        "foundation/program_math": 19215
+      },
+      "tokens_est": {
+        "val/pretrain": 80220,
+        "anneal/program_math": 74953871,
+        "foundation/program_math": 124919803
+      },
+      "files": {
+        "data/tir-00000-of-00072.parquet": 23868,
+        "data/tir-00001-of-00072.parquet": 9463
+      },
+      "errors": []
+    },
+    "opc-algorithmic": {
+      "repo": "OpenCoder-LLM/opc-annealing-corpus",
+      "revision": "078e4bc1d39725cccc18514d2e3278a3fe191110",
+      "license": "ODC-By 1.0",
+      "rows_read": 171179,
+      "dropped": {
+        "benchmark_overlap": 1625
+      },
+      "written": {
+        "val/pretrain": 68,
+        "anneal/exercises": 63419,
+        "foundation/exercises": 106067
+      },
+      "tokens_est": {
+        "val/pretrain": 13891,
+        "anneal/exercises": 13662525,
+        "foundation/exercises": 21861088
+      },
+      "files": {
+        "algorithmic_corpus/1.jsonl": 28672,
+        "algorithmic_corpus/34.jsonl": 28672,
+        "algorithmic_corpus/21.jsonl": 28587,
+        "algorithmic_corpus/33.jsonl": 28416,
+        "algorithmic_corpus/45.jsonl": 28416,
+        "algorithmic_corpus/8.jsonl": 28416
+      },
+      "errors": []
+    },
+    "opc-edu-instruct": {
+      "repo": "OpenCoder-LLM/opc-sft-stage2",
+      "revision": "7d28f40d579edd7c24402d17d0c7639f991e6f8d",
+      "license": "MIT",
+      "rows_read": 21401,
+      "dropped": {
+        "benchmark_overlap": 800
+      },
+      "written": {
+        "val/sft": 287,
+        "sft/exercises": 20314
+      },
+      "tokens_est": {
+        "val/sft": 37950,
+        "sft/exercises": 3001300
+      },
+      "files": {
+        "educational_instruct/train-00000-of-00001.parquet": 21401
+      },
+      "errors": []
+    },
+    "opc-snippets": {
+      "repo": "OpenCoder-LLM/opc-annealing-corpus",
+      "revision": "078e4bc1d39725cccc18514d2e3278a3fe191110",
+      "license": "ODC-By 1.0",
+      "rows_read": 66699,
+      "dropped": {
+        "benchmark_overlap": 742
+      },
+      "written": {
+        "val/pretrain": 23,
+        "anneal/exercises": 25309,
+        "foundation/exercises": 40625
+      },
+      "tokens_est": {
+        "val/pretrain": 12011,
+        "anneal/exercises": 11710854,
+        "foundation/exercises": 18738058
+      },
+      "files": {
+        "synthetic_code_snippet/1.jsonl": 11264,
+        "synthetic_code_snippet/23.jsonl": 11264,
+        "synthetic_code_snippet/9.jsonl": 11147,
+        "synthetic_code_snippet/16.jsonl": 11008,
+        "synthetic_code_snippet/22.jsonl": 11008,
+        "synthetic_code_snippet/29.jsonl": 11008
+      },
+      "errors": []
+    },
+    "opc-synthetic-qa": {
+      "repo": "OpenCoder-LLM/opc-annealing-corpus",
+      "revision": "078e4bc1d39725cccc18514d2e3278a3fe191110",
+      "license": "ODC-By 1.0",
+      "rows_read": 83779,
+      "dropped": {
+        "benchmark_overlap": 517
+      },
+      "written": {
+        "val/pretrain": 33,
+        "anneal/exercises": 31931,
+        "foundation/exercises": 51298
+      },
+      "tokens_est": {
+        "val/pretrain": 13883,
+        "anneal/exercises": 13662619,
+        "foundation/exercises": 21861126
+      },
+      "files": {
+        "synthetic_qa/1.jsonl": 14080,
+        "synthetic_qa/51.jsonl": 14080,
+        "synthetic_qa/27.jsonl": 14080,
+        "synthetic_qa/50.jsonl": 13891,
+        "synthetic_qa/74.jsonl": 13824,
+        "synthetic_qa/98.jsonl": 13824
+      },
+      "errors": []
+    },
+    "self-oss-instruct": {
+      "repo": "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+      "revision": "356bb069eee815daa6e23e9a282eeefe1490ad44",
+      "license": "ODC-By 1.0",
+      "rows_read": 10004,
+      "dropped": {
+        "benchmark_overlap": 50,
+        "no_matching_output": 15
+      },
+      "written": {
+        "val/sft": 122,
+        "sft/exercises": 9817
+      },
+      "tokens_est": {
+        "val/sft": 37936,
+        "sft/exercises": 3001684
+      },
+      "files": {
+        "data/train-00000-of-00001.parquet": 10004
+      },
+      "errors": []
+    },
+    "smol-constraints": {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "license": "Apache-2.0",
+      "rows_read": 6576,
+      "dropped": {
+        "no_matching_output": 25,
+        "benchmark_overlap": 1
+      },
+      "written": {
+        "val/sft": 82,
+        "sft/constraints": 6468
+      },
+      "tokens_est": {
+        "val/sft": 18325,
+        "sft/constraints": 1440956
+      },
+      "files": {
+        "data/smol-constraints/train-00000-of-00001.parquet": 6576
+      },
+      "errors": []
+    },
+    "smol-magpie-ultra": {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "license": "Apache-2.0",
+      "rows_read": 88117,
+      "dropped": {
+        "benchmark_overlap": 951
+      },
+      "written": {
+        "val/pretrain": 22,
+        "val/sft": 175,
+        "anneal/chat": 40728,
+        "sft/chat": 13545,
+        "foundation/chat": 32696
+      },
+      "tokens_est": {
+        "val/pretrain": 33096,
+        "val/sft": 128140,
+        "anneal/chat": 62457735,
+        "sft/chat": 10129522,
+        "foundation/chat": 49968239
+      },
+      "files": {
+        "data/smol-magpie-ultra/train-00000-of-00006.parquet": 68257,
+        "data/smol-magpie-ultra/train-00001-of-00006.parquet": 19860
+      },
+      "errors": []
+    },
+    "smol-rewrite": {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "license": "Apache-2.0",
+      "rows_read": 42434,
+      "dropped": {},
+      "written": {
+        "val/pretrain": 11,
+        "val/sft": 47,
+        "sft/chat": 3778,
+        "anneal/chat": 21445,
+        "foundation/chat": 17153
+      },
+      "tokens_est": {
+        "val/pretrain": 3996,
+        "val/sft": 17074,
+        "sft/chat": 1350708,
+        "anneal/chat": 7807109,
+        "foundation/chat": 6245926
+      },
+      "files": {
+        "data/smol-rewrite/train-00000-of-00001.parquet": 42434
+      },
+      "errors": []
+    },
+    "smol-summarize": {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "license": "Apache-2.0",
+      "rows_read": 30233,
+      "dropped": {},
+      "written": {
+        "val/pretrain": 9,
+        "val/sft": 73,
+        "anneal/chat": 12878,
+        "sft/chat": 5415,
+        "foundation/chat": 11858
+      },
+      "tokens_est": {
+        "val/pretrain": 4045,
+        "val/sft": 22372,
+        "anneal/chat": 7808536,
+        "sft/chat": 1755948,
+        "foundation/chat": 6246090
+      },
+      "files": {
+        "data/smol-summarize/train-00000-of-00001.parquet": 30233
+      },
+      "errors": []
+    },
+    "stack-c-cpp": {
+      "repo": "common-pile/stackv2_edu_filtered",
+      "revision": "c354dbe88469a1153e97c6a63ac50591849654de",
+      "license": "per-file permissive (metadata.license), Blue Oak certified",
+      "rows_read": 240399,
+      "dropped": {
+        "filtered": 153422,
+        "benchmark_overlap": 290
+      },
+      "written": {
+        "val/pretrain": 49,
+        "anneal/code": 16931,
+        "foundation/code": 69707
+      },
+      "tokens_est": {
+        "val/pretrain": 42736,
+        "anneal/code": 16863975,
+        "foundation/code": 67457075
+      },
+      "files": {
+        "stack-edu-0018.json.gz": 40192,
+        "stack-edu-0023.json.gz": 40192,
+        "stack-edu-0020.json.gz": 40192,
+        "stack-edu-0022.json.gz": 39951,
+        "stack-edu-0024.json.gz": 39936,
+        "stack-edu-0026.json.gz": 39936
+      },
+      "errors": []
+    },
+    "stack-go-rust": {
+      "repo": "common-pile/stackv2_edu_filtered",
+      "revision": "c354dbe88469a1153e97c6a63ac50591849654de",
+      "license": "per-file permissive (metadata.license), Blue Oak certified",
+      "rows_read": 97301,
+      "dropped": {
+        "filtered": 55479,
+        "benchmark_overlap": 61
+      },
+      "written": {
+        "val/pretrain": 29,
+        "anneal/code": 8565,
+        "foundation/code": 33167
+      },
+      "tokens_est": {
+        "val/pretrain": 22136,
+        "anneal/code": 8432033,
+        "foundation/code": 33728493
+      },
+      "files": {
+        "stack-edu-0034.json.gz": 19477,
+        "stack-edu-0036.json.gz": 19456,
+        "stack-edu-0086.json.gz": 19456,
+        "stack-edu-0035.json.gz": 19456,
+        "stack-edu-0037.json.gz": 19456
+      },
+      "errors": []
+    },
+    "stack-java": {
+      "repo": "common-pile/stackv2_edu_filtered",
+      "revision": "c354dbe88469a1153e97c6a63ac50591849654de",
+      "license": "per-file permissive (metadata.license), Blue Oak certified",
+      "rows_read": 218756,
+      "dropped": {
+        "filtered": 141136,
+        "benchmark_overlap": 175
+      },
+      "written": {
+        "val/pretrain": 43,
+        "anneal/code": 15261,
+        "foundation/code": 62141
+      },
+      "tokens_est": {
+        "val/pretrain": 28648,
+        "anneal/code": 11242501,
+        "foundation/code": 44970963
+      },
+      "files": {
+        "stack-edu-0038.json.gz": 36608,
+        "stack-edu-0044.json.gz": 36608,
+        "stack-edu-0041.json.gz": 36484,
+        "stack-edu-0047.json.gz": 36352,
+        "stack-edu-0039.json.gz": 36352,
+        "stack-edu-0040.json.gz": 36352
+      },
+      "errors": []
+    },
+    "stack-js-ts": {
+      "repo": "common-pile/stackv2_edu_filtered",
+      "revision": "c354dbe88469a1153e97c6a63ac50591849654de",
+      "license": "per-file permissive (metadata.license), Blue Oak certified",
+      "rows_read": 332421,
+      "dropped": {
+        "filtered": 237419,
+        "benchmark_overlap": 138
+      },
+      "written": {
+        "val/pretrain": 40,
+        "anneal/code": 18719,
+        "foundation/code": 76105
+      },
+      "tokens_est": {
+        "val/pretrain": 42625,
+        "anneal/code": 16864264,
+        "foundation/code": 67456679
+      },
+      "files": {
+        "stack-edu-0050.json.gz": 55552,
+        "stack-edu-0059.json.gz": 55552,
+        "stack-edu-0094.json.gz": 55429,
+        "stack-edu-0054.json.gz": 55296,
+        "stack-edu-0058.json.gz": 55296,
+        "stack-edu-0062.json.gz": 55296
+      },
+      "errors": []
+    },
+    "stack-markdown": {
+      "repo": "common-pile/stackv2_edu_filtered",
+      "revision": "c354dbe88469a1153e97c6a63ac50591849654de",
+      "license": "per-file permissive (metadata.license), Blue Oak certified",
+      "rows_read": 53748,
+      "dropped": {
+        "filtered": 11369,
+        "benchmark_overlap": 27
+      },
+      "written": {
+        "val/pretrain": 25,
+        "anneal/code": 8673,
+        "foundation/code": 33654
+      },
+      "tokens_est": {
+        "val/pretrain": 21250,
+        "anneal/code": 8432435,
+        "foundation/code": 33728819
+      },
+      "files": {
+        "stack-edu-0000.json.gz": 8960,
+        "stack-edu-0009.json.gz": 8960,
+        "stack-edu-0004.json.gz": 8960,
+        "stack-edu-0008.json.gz": 8960,
+        "stack-edu-0012.json.gz": 8960,
+        "stack-edu-0016.json.gz": 8948
+      },
+      "errors": []
+    },
+    "stack-other": {
+      "repo": "common-pile/stackv2_edu_filtered",
+      "revision": "c354dbe88469a1153e97c6a63ac50591849654de",
+      "license": "per-file permissive (metadata.license), Blue Oak certified",
+      "rows_read": 55350,
+      "dropped": {
+        "filtered": 30842,
+        "benchmark_overlap": 23
+      },
+      "written": {
+        "val/pretrain": 7,
+        "anneal/code": 4988,
+        "foundation/code": 19490
+      },
+      "tokens_est": {
+        "val/pretrain": 23791,
+        "anneal/code": 4216186,
+        "foundation/code": 16865651
+      },
+      "files": {
+        "stack-edu-0028.json.gz": 9270,
+        "stack-edu-0067.json.gz": 9216,
+        "stack-edu-0090.json.gz": 9216,
+        "stack-edu-0032.json.gz": 9216,
+        "stack-edu-0071.json.gz": 9216,
+        "stack-edu-0030.json.gz": 9216
+      },
+      "errors": []
+    },
+    "stack-python": {
+      "repo": "common-pile/stackv2_edu_filtered",
+      "revision": "c354dbe88469a1153e97c6a63ac50591849654de",
+      "license": "per-file permissive (metadata.license), Blue Oak certified",
+      "rows_read": 608014,
+      "dropped": {
+        "filtered": 276462,
+        "benchmark_overlap": 955
+      },
+      "written": {
+        "val/pretrain": 167,
+        "anneal/code": 65411,
+        "foundation/code": 265019
+      },
+      "tokens_est": {
+        "val/pretrain": 182335,
+        "anneal/code": 70274517,
+        "foundation/code": 281070863
+      },
+      "files": {
+        "stack-edu-0073.json.gz": 50688,
+        "stack-edu-0079.json.gz": 50688,
+        "stack-edu-0076.json.gz": 50505,
+        "stack-edu-0082.json.gz": 50432,
+        "stack-edu-0074.json.gz": 50688,
+        "stack-edu-0080.json.gz": 50688,
+        "stack-edu-0077.json.gz": 50688,
+        "stack-edu-0083.json.gz": 50643,
+        "stack-edu-0075.json.gz": 50930,
+        "stack-edu-0081.json.gz": 50688,
+        "stack-edu-0078.json.gz": 50688,
+        "stack-edu-0084.json.gz": 50688
+      },
+      "errors": []
+    },
+    "stack-shell": {
+      "repo": "common-pile/stackv2_edu_filtered",
+      "revision": "c354dbe88469a1153e97c6a63ac50591849654de",
+      "license": "per-file permissive (metadata.license), Blue Oak certified",
+      "rows_read": 47347,
+      "dropped": {
+        "filtered": 9091,
+        "benchmark_overlap": 23
+      },
+      "written": {
+        "val/pretrain": 30,
+        "anneal/code": 7689,
+        "foundation/code": 30514
+      },
+      "tokens_est": {
+        "val/pretrain": 10982,
+        "anneal/code": 4218100,
+        "foundation/code": 16864874
+      },
+      "files": {
+        "stack-edu-0087.json.gz": 23795,
+        "stack-edu-0088.json.gz": 23552
+      },
+      "errors": []
+    },
+    "tulu3-if": {
+      "repo": "allenai/tulu-3-sft-personas-instruction-following",
+      "revision": "fe0c7d350c9b4542b8d829a6f1daa1c259f0ba0e",
+      "license": "ODC-By 1.0",
+      "rows_read": 2605,
+      "dropped": {
+        "no_matching_output": 113
+      },
+      "written": {
+        "val/sft": 27,
+        "sft/constraints": 2465
+      },
+      "tokens_est": {
+        "val/sft": 12164,
+        "sft/constraints": 960499
+      },
+      "files": {
+        "data/train-00000-of-00001.parquet": 2605
+      },
+      "errors": []
+    }
+  },
+  "benchmarks": [
+    {
+      "repo": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "files": "main/test-*.parquet"
+    },
+    {
+      "repo": "EleutherAI/hendrycks_math",
+      "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+      "files": "*/test-*.parquet"
+    },
+    {
+      "repo": "HuggingFaceH4/MATH-500",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "files": "test.jsonl"
+    },
+    {
+      "repo": "openai/openai_humaneval",
+      "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+      "files": "openai_humaneval/test-*.parquet"
+    },
+    {
+      "repo": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "files": "*/test-*.parquet"
+    },
+    {
+      "repo": "Rowan/hellaswag",
+      "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "files": "data/validation-*.parquet"
+    }
+  ],
+  "pack_seconds": 1437
+}

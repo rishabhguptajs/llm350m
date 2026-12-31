@@ -1,0 +1,179 @@
+{
+  "hellaswag": {
+    "shots": 0,
+    "metric": "acc_norm",
+    "value": 0.3152758414658435,
+    "seconds": 55,
+    "all": {
+      "name": "hellaswag",
+      "alias": "hellaswag",
+      "sample_len": 10042,
+      "acc,none": 0.2920732921728739,
+      "acc_stderr,none": "N/A",
+      "acc_norm,none": 0.3152758414658435,
+      "acc_norm_stderr,none": "N/A"
+    }
+  },
+  "arc_easy": {
+    "shots": 0,
+    "metric": "acc_norm",
+    "value": 0.44654882154882153,
+    "seconds": 10,
+    "all": {
+      "name": "arc_easy",
+      "alias": "arc_easy",
+      "sample_len": 2376,
+      "acc,none": 0.4797979797979798,
+      "acc_stderr,none": "N/A",
+      "acc_norm,none": 0.44654882154882153,
+      "acc_norm_stderr,none": "N/A"
+    }
+  },
+  "arc_challenge": {
+    "shots": 0,
+    "metric": "acc_norm",
+    "value": 0.25341296928327645,
+    "seconds": 6,
+    "all": {
+      "name": "arc_challenge",
+      "alias": "arc_challenge",
+      "sample_len": 1172,
+      "acc,none": 0.19027303754266212,
+      "acc_stderr,none": "N/A",
+      "acc_norm,none": 0.25341296928327645,
+      "acc_norm_stderr,none": "N/A"
+    }
+  },
+  "piqa": {
+    "shots": 0,
+    "metric": "acc_norm",
+    "value": 0.6240478781284005,
+    "seconds": 6,
+    "all": {
+      "name": "piqa",
+      "alias": "piqa",
+      "sample_len": 1838,
+      "acc,none": 0.6360174102285092,
+      "acc_stderr,none": "N/A",
+      "acc_norm,none": 0.6240478781284005,
+      "acc_norm_stderr,none": "N/A"
+    }
+  },
+  "winogrande": {
+    "shots": 0,
+    "metric": "acc",
+    "value": 0.5090765588003157,
+    "seconds": 2,
+    "all": {
+      "name": "winogrande",
+      "alias": "winogrande",
+      "sample_len": 1267,
+      "acc,none": 0.5090765588003157,
+      "acc_stderr,none": "N/A"
+    }
+  },
+  "boolq": {
+    "shots": 0,
+    "metric": "acc",
+    "value": 0.6195718654434251,
+    "seconds": 9,
+    "all": {
+      "name": "boolq",
+      "alias": "boolq",
+      "sample_len": 3270,
+      "acc,none": 0.6195718654434251,
+      "acc_stderr,none": "N/A"
+    }
+  },
+  "openbookqa": {
+    "shots": 0,
+    "metric": "acc_norm",
+    "value": 0.29,
+    "seconds": 2,
+    "all": {
+      "name": "openbookqa",
+      "alias": "openbookqa",
+      "sample_len": 500,
+      "acc,none": 0.172,
+      "acc_stderr,none": "N/A",
+      "acc_norm,none": 0.29,
+      "acc_norm_stderr,none": "N/A"
+    }
+  },
+  "mmlu": {
+    "shots": 5,
+    "metric": "acc",
+    "value": 0.25601766130180886,
+    "seconds": 198,
+    "all": {
+      "alias": "mmlu",
+      "name": "mmlu",
+      "sample_len": 14042,
+      "acc,none": 0.25601766130180886,
+      "acc_stderr,none": "N/A",
+      "sample_count": {
+        "acc,none": 14042
+      }
+    }
+  },
+  "gsm8k": {
+    "shots": 5,
+    "metric": "exact_match,flexible-extract",
+    "value": 0.019711902956785442,
+    "seconds": 210,
+    "all": {
+      "name": "gsm8k",
+      "alias": "gsm8k",
+      "sample_len": 1319,
+      "exact_match,strict-match": 0.0,
+      "exact_match_stderr,strict-match": "N/A",
+      "exact_match,flexible-extract": 0.019711902956785442,
+      "exact_match_stderr,flexible-extract": "N/A"
+    }
+  },
+  "humaneval": {
+    "shots": 0,
+    "metric": "pass@1,create_test",
+    "value": 0.06707317073170732,
+    "seconds": 63,
+    "all": {
+      "name": "humaneval",
+      "alias": "humaneval",
+      "sample_len": 164,
+      "pass@1,create_test": 0.06707317073170732,
+      "pass@1_stderr,create_test": "N/A"
+    },
+    "chat_wrapped_value": 0.0,
+    "note": "plain completion prompt; chat_wrapped_value is the first run, which wrapped the prompt in a chat turn"
+  },
+  "mbpp": {
+    "shots": 3,
+    "metric": "pass_at_1",
+    "value": 0.016,
+    "seconds": 174,
+    "all": {
+      "name": "mbpp",
+      "alias": "mbpp",
+      "sample_len": 500,
+      "pass_at_1,none": 0.016,
+      "pass_at_1_stderr,none": "N/A"
+    },
+    "chat_wrapped_value": 0.0,
+    "note": "plain completion prompt; chat_wrapped_value is the first run, which wrapped the prompt in a chat turn"
+  },
+  "minerva_math500": {
+    "shots": 4,
+    "metric": "math_verify",
+    "value": 0.036,
+    "seconds": 103,
+    "all": {
+      "name": "minerva_math500",
+      "alias": "minerva_math500",
+      "sample_len": 500,
+      "exact_match,none": 0.0,
+      "exact_match_stderr,none": "N/A",
+      "math_verify,none": 0.036,
+      "math_verify_stderr,none": "N/A"
+    }
+  }
+}

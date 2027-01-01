@@ -1,5 +1,5 @@
 """Model-card report: our lm-eval results beside published small-model numbers, with charts.
-  python report.py --base evals/base.json --sft evals/sft.json --train-log monitor/train.log --out report.html
+  python scripts/report.py --base evals/base.json --sft evals/sft.json --train-log monitor/train.log --out report.html
 Either result file may be missing; the report shows what exists. Writes one self-contained HTML file.
 """
 import argparse
@@ -9,7 +9,7 @@ import math
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 # Display order, label, chance level (multiple-choice guessing or majority class; generation tasks are 0).
 BENCH = [
     ("mmlu", "MMLU", 25), ("arc_easy", "ARC-Easy", 25), ("arc_challenge", "ARC-Challenge", 25),
@@ -274,6 +274,6 @@ if __name__ == "__main__":
     p.add_argument("--train-log", default=str(ROOT / "monitor/train.log"))
     p.add_argument("--baselines", default=str(ROOT / "research/baselines.json"))
     p.add_argument("--spend")
-    p.add_argument("--out", default=str(ROOT / "report.html"))
+    p.add_argument("--out", default=str(ROOT / "docs/report.html"))
     a = p.parse_args()
     print(build(a.base, a.sft, a.train_log, a.baselines, a.out, a.spend))

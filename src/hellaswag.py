@@ -4,8 +4,8 @@ HellaSwag zero-shot eval (10,042 validation examples, 4 endings each, random = 2
 Scoring: for each ending, average per-token loss over the ending tokens only;
 the ending with the lowest loss is the model's pick (often reported as acc_norm).
 
-  python hellaswag.py --ckpt runs/350m/final_model.pt            # local (MPS/CPU, slow)
-  modal run modal_app.py::eval_base   (full model-card suite, see eval_suite.py)
+  python src/hellaswag.py --ckpt runs/350m/final_model.pt            # local (MPS/CPU, slow)
+  modal run src/modal_app.py::eval_base   (full model-card suite, see eval_suite.py)
 """
 
 import argparse

@@ -9,7 +9,7 @@ Built for a fixed dollar budget:
     preempted container resumes where it stopped.
 
 Local smoke test:
-  python train.py --preset tiny --data_dir data/local --out_dir runs/local \
+  python src/train.py --preset tiny --data_dir data/local --out_dir runs/local \
       --seq_len 256 --micro_batch 8 --grad_accum 2 --max_steps 50 --eval_every 25
 """
 

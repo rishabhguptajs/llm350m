@@ -35,7 +35,7 @@ def get_encodings(path):
                 special_tokens={ENDOFTEXT:n-1},explicit_n_vocab=n)
 
 def run(encs):
-    files = [ROOT/(f+'.py') for f in ('model','data','train','prepare_data','modal_app','sample','hellaswag')]
+    files = [ROOT/'src'/(f+'.py') for f in ('model','data','train','prepare_data','modal_app','sample','hellaswag')]
     code = [f.read_text() for f in files]
     samples = {'python':code, 'README':[ (ROOT/'README.md').read_text() ]}
     samples.update({p.name:[s] for p,s in zip(files,code)})

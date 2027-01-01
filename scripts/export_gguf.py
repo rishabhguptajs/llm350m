@@ -1,7 +1,7 @@
 """Convert an exported Hugging Face folder to GGUF with llama.cpp's converter.
 
   git clone https://github.com/ggml-org/llama.cpp
-  python export_gguf.py --llama-cpp llama.cpp release/llm350m-sft --outtype q8_0 --outfile llm350m-sft-Q8_0.gguf
+  python scripts/export_gguf.py --llama-cpp llama.cpp release/llm350m-sft --outtype q8_0 --outfile llm350m-sft-Q8_0.gguf
 
 The stock converter rejects the tokenizer because its pre-tokenizer hash is not in llama.cpp's table.
 cl32k-v1 is a prefix of cl100k_base and splits text the same way as Llama 3, so it is mapped to

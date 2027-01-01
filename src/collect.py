@@ -7,8 +7,8 @@ packer's own validators, overlap a benchmark by a 13-word span, or exceed the
 line limit are dropped and counted in the provenance manifest.
 
 Free local checks (Hub metadata only):
-  python collect.py --plan  --tokens 3000000000
-  python collect.py --check
+  python src/collect.py --plan  --tokens 3000000000
+  python src/collect.py --check
 """
 import argparse
 import fnmatch

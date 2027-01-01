@@ -1,8 +1,8 @@
 """Push the exported models to the Hugging Face Hub from Modal, so the large files never pass through a laptop.
 
   modal secret create hf-write HF_TOKEN=<write token>
-  modal run upload_hf.py --user <hub username>              # private repos
-  modal run upload_hf.py --user <hub username> --public
+  modal run src/upload_hf.py --user <hub username>              # private repos
+  modal run src/upload_hf.py --user <hub username> --public
 """
 from pathlib import Path
 

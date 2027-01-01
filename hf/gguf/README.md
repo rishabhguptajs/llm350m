@@ -46,7 +46,7 @@ What is the capital of France?<|endoftext|><|assistant|>
 
 ## How these were made
 
-Converted from the transformers checkpoint with llama.cpp's `convert_hf_to_gguf.py` through [export_gguf.py](https://github.com/rishabhguptajs/llm350m/blob/main/export_gguf.py), using the llama3 pre-tokenizer (the model's tokenizer is a 32K prefix of cl100k_base). Token ids from llama.cpp were compared against the original tiktoken tokenizer on 3,038 test strings (source code, Unicode, whitespace runs, digit strings, random mixes) and matched on all of them.
+Converted from the transformers checkpoint with llama.cpp's `convert_hf_to_gguf.py` through [export_gguf.py](https://github.com/rishabhguptajs/llm350m/blob/main/scripts/export_gguf.py), using the llama3 pre-tokenizer (the model's tokenizer is a 32K prefix of cl100k_base). Token ids from llama.cpp were compared against the original tiktoken tokenizer on 3,038 test strings (source code, Unicode, whitespace runs, digit strings, random mixes) and matched on all of them.
 
 The context window is 1,024 tokens. See the [main model card](https://huggingface.co/rishabhguptajs/llm350m-sft) for training details, benchmarks and limitations.
 

@@ -21,7 +21,7 @@ started=time.monotonic()
 if __name__=='__main__':
     guard()
     threading.Thread(target=watch,daemon=True).start()
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "src"))
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

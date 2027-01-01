@@ -8,11 +8,11 @@ How the data was collected and packed, and how training, fine-tuning and evaluat
 | `tiny-gqa` | Two layers for local tests, same data format | cl32k-v1 |
 | `350m`, `125m`, `tiny` | Original comparison models | GPT-2 |
 
-The new presets share input and output embeddings, use RoPE and RMSNorm, and support 1,024 tokens. Generation caches keys and values until the context fills. The original experiments are in [research](research/FINDINGS.md). The experimental spelling cache stays separate from the trainer.
+The new presets share input and output embeddings, use RoPE and RMSNorm, and support 1,024 tokens. Generation caches keys and values until the context fills. The original experiments are in [research](../research/FINDINGS.md). The experimental spelling cache stays separate from the trainer.
 
 ## Budget safeguards
 
-Run `python3 budget.py` locally to inspect the allocation, timeouts and cost calculations from [Modal pricing](https://modal.com/pricing). These are configured ceilings and estimates. GPU throughput remains unmeasured.
+Run `python3 src/budget.py` locally to inspect the allocation, timeouts and cost calculations from [Modal pricing](https://modal.com/pricing). These are configured ceilings and estimates. GPU throughput remains unmeasured.
 
 The plan allocates $24.70, including $1.42 for SFT. The $3.32 interruption reserve and $1.98 buffer are unavailable to jobs. Base training has a four-hour window and SFT has a 17-minute window, each including a three-minute allowance for saving. No stage can request extra hours or draw from another stage.
 
@@ -25,8 +25,8 @@ Each stage is reserved once in this Modal environment. A failed invocation retai
 Use Python 3.12 with PyTorch, NumPy and tiktoken. The full dependency list also supports Modal and the legacy downloader. The test suite uses generated text and small CPU models. It writes new artifacts under `.bench-local/` and prints the fixture directory. No account or downloads are needed for the tests once dependencies are available.
 
 ```bash
-python -B budget.py
-python -B -m unittest -v test_budget test_pipeline test_collect
+python -B src/budget.py
+PYTHONPATH=src python -B -m unittest discover -v -s tests
 ```
 
 The pipeline test forces an interruption and compares every final weight with an uninterrupted control. It checks role masks, both training phases, fine-tuning, generation, grouped attention, shard hashes and scoring. Modal state is simulated. Local smoke checkpoints prove the mechanics only.
@@ -51,9 +51,9 @@ The pipeline test forces an interruption and compares every final weight with an
 Free local checks read only Hub metadata, parquet footers and first lines. `research/sources/` holds the tokenizer and preview-row measurements.
 
 ```bash
-python collect.py --plan --tokens 3000000000
-python collect.py --check
-python -B -m unittest -v test_collect
+python src/collect.py --plan --tokens 3000000000
+python src/collect.py --check
+PYTHONPATH=src python -B -m unittest discover -v -s tests -p test_collect.py
 ```
 
 ## Data inputs
@@ -84,22 +84,22 @@ Use disjoint selections per phase. Supply `sources/validation.jsonl` for pretrai
 A conversation may start with a system message. Alternate user and assistant messages and end with the assistant. Split long conversations upstream. Each must fit one input window plus the shifted label. Assistant text and its end marker contribute to the SFT loss. Replay uses ordinary next-token loss. The packer filters exact normalized duplicates with a disk-backed SQLite index. Validation claims examples first. Only annealing exercises can repeat during packing, up to three passes.
 
 ```bash
-python mixture.py --source sources --out data/mixed-v1 --tokens 2500000000 --sft-unique 25000000
-python mixture.py --verify --out data/mixed-v1
+python src/mixture.py --source sources --out data/mixed-v1 --tokens 2500000000 --sft-unique 25000000
+python src/mixture.py --verify --out data/mixed-v1
 ```
 
 The token counts are capacity settings. The packer rounds down to complete groups of 100 rows. It writes separate foundation, annealing and SFT shards, then publishes `meta.json` last. Use an unused output directory for every build. The SQLite index is local bookkeeping. Stage only the manifest and the binary shard directories on the Volume. The loader requires the same tokenizer, rank digest and sequence length. Use `--sft-unique 0` to prepare pretraining alone.
 
-The rank file contains entries 0 through 32,766 from [cl100k_base](https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken). The custom encoding uses 32,767 as the end marker. See [tiktoken](https://github.com/openai/tiktoken) and [license](TIKTOKEN-LICENSE.txt). Existing GPT-2 shards require the original presets and `prepare_data.py`.
+The rank file contains entries 0 through 32,766 from [cl100k_base](https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken). The custom encoding uses 32,767 as the end marker. See [tiktoken](https://github.com/openai/tiktoken) and [license](../TIKTOKEN-LICENSE.txt). Existing GPT-2 shards require the original presets and `prepare_data.py`.
 
 ## Training and evaluation
 
 For a small local check against packed data, use these commands with the matching sequence length. Keep full training off a memory-constrained laptop.
 
 ```bash
-python train.py --preset tiny-gqa --data_dir data/mixed-v1 --out_dir runs/check --device cpu --micro_batch 1 --grad_accum 1 --max_steps 10 --warmup_steps 1 --eval_batches 1 --sample_every 0
-python train.py --preset tiny-gqa --data_dir data/mixed-v1 --out_dir runs/check-sft --sft_from runs/check/final_model.pt --device cpu --micro_batch 1 --grad_accum 1 --max_steps 4 --warmup_steps 1 --lr 0.00003 --eval_batches 1 --sample_every 0
-python sample.py --ckpt runs/check-sft/final_model.pt --chat --prompt "What is 2 + 2?" --temperature 0 --max_new_tokens 16
+python src/train.py --preset tiny-gqa --data_dir data/mixed-v1 --out_dir runs/check --device cpu --micro_batch 1 --grad_accum 1 --max_steps 10 --warmup_steps 1 --eval_batches 1 --sample_every 0
+python src/train.py --preset tiny-gqa --data_dir data/mixed-v1 --out_dir runs/check-sft --sft_from runs/check/final_model.pt --device cpu --micro_batch 1 --grad_accum 1 --max_steps 4 --warmup_steps 1 --lr 0.00003 --eval_batches 1 --sample_every 0
+python src/sample.py --ckpt runs/check-sft/final_model.pt --chat --prompt "What is 2 + 2?" --temperature 0 --max_new_tokens 16
 ```
 
 Pretraining switches from the foundation mix to annealing at 80% progress. The earlier of data capacity and wall time limits training. The trainer saves the phase offset, clock, optimizer and data manifest fingerprint in `latest.pt`. SFT starts in a separate run directory with a new optimizer and a maximum of two passes by default. Use the same settings and output directory to resume a local run.
@@ -107,8 +107,8 @@ Pretraining switches from the foundation mix to annealing at 80% progress. The e
 For offline evaluation, supply JSONL rows such as `{"group":"math","prompt":"2+2?","answer":"4","chat":true}` or `{"group":"prose","text":"Held-out text."}`. Greedy exact match compares the entire answer. No generated code is executed. The separate HellaSwag evaluator expects the standard four-ending JSONL schema. A missing HellaSwag file triggers its downloader.
 
 ```bash
-python evaluate.py --ckpt runs/check-sft/final_model.pt --input heldout.jsonl
-python hellaswag.py --ckpt runs/check/final_model.pt --data hellaswag_val.jsonl
+python src/evaluate.py --ckpt runs/check-sft/final_model.pt --input heldout.jsonl
+python src/hellaswag.py --ckpt runs/check/final_model.pt --data hellaswag_val.jsonl
 ```
 
 ## Modal launch order
@@ -124,4 +124,4 @@ Run the stages in this order, one at a time.
 | `eval_base`, `eval_sft` | lm-eval benchmark suite for each model. |
 | `generate` | Samples from the base checkpoint. Use run name `349m-sft` for the chat model. |
 
-The CLI target format is `modal run modal_app.py::stage_name`. A preemption restart of the same training or SFT call reuses the original deadline. Other stages stop after an interruption.
+The CLI target format is `modal run src/modal_app.py::stage_name`. A preemption restart of the same training or SFT call reuses the original deadline. Other stages stop after an interruption.

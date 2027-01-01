@@ -1,7 +1,7 @@
 """Convert an llm350m checkpoint to a standard Hugging Face Llama model folder.
 
-  python export_hf.py --ckpt models/llm350m-chat.pt --out release/llm350m-sft --chat
-  python export_hf.py --ckpt runs/349m/final_model.pt --out release/llm350m-base
+  python src/export_hf.py --ckpt models/llm350m-chat.pt --out release/llm350m-sft --chat
+  python src/export_hf.py --ckpt runs/349m/final_model.pt --out release/llm350m-base
 
 The result loads with transformers' AutoModelForCausalLM and AutoTokenizer, no custom code.
 Three things differ from the training code and are handled here:

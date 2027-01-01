@@ -56,7 +56,7 @@ The tokenizer's chat template produces exactly this. Generation stops at `<|endo
 | File | What |
 |---|---|
 | `model.safetensors`, `config.json`, `tokenizer.json` | Transformers format (fp32) |
-| `llm350m-sft.pt` | The original checkpoint for the repo's own code (`python chat.py --ckpt llm350m-sft.pt`) |
+| `llm350m-sft.pt` | The original checkpoint for the repo's own code (`python src/chat.py --ckpt llm350m-sft.pt`) |
 
 ## Fine-tuning
 

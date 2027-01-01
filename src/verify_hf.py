@@ -1,6 +1,6 @@
 """Check an exported Hugging Face folder against the original checkpoint. CPU, fp32.
 
-  python verify_hf.py --ckpt models/llm350m-chat.pt --hf release/llm350m-sft --chat
+  python src/verify_hf.py --ckpt models/llm350m-chat.pt --hf release/llm350m-sft --chat
 
 Checks, all must pass:
   1. tokenizer.json gives the same ids as tiktoken on code, prose, unicode, whitespace and digits
@@ -46,7 +46,7 @@ def fuzz(n=3000, seed=0):
 
 def corpus():
     texts = list(TEXTS) + fuzz()
-    for f in sorted(ROOT.glob("*.py")) + sorted(ROOT.glob("*.md")):
+    for f in sorted(ROOT.glob("*.py")) + sorted(ROOT.parent.glob("*.md")):
         texts.append(f.read_text(encoding="utf-8"))
     return texts
 

@@ -10,10 +10,10 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 from mixture import MIX, build  # noqa: E402
 
-CORPUS = "\n".join(p.read_text() for p in sorted(ROOT.glob("*.py")) + [ROOT / "README.md", ROOT / "research/FINDINGS.md"])
+CORPUS = "\n".join(p.read_text() for p in sorted((ROOT / "src").glob("*.py")) + [ROOT / "README.md", ROOT / "research/FINDINGS.md"])
 
 
 def rows(rng, n_bytes, chat):

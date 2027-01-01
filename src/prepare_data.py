@@ -11,7 +11,7 @@ Output (in --out_dir):
 Every document is prefixed with <|endoftext|> (id 50256) so the model learns document boundaries.
 
 Locally (tiny sample for a smoke test, needs `pip install datasets`):
-  python prepare_data.py --out_dir data/local --max_tokens 20000000 --val_tokens 1000000 --stream
+  python src/prepare_data.py --out_dir data/local --max_tokens 20000000 --val_tokens 1000000 --stream
 """
 
 import argparse

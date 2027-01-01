@@ -1,8 +1,8 @@
 """
 Generate text from a trained checkpoint (CUDA, Apple MPS or CPU).
 
-  python sample.py --ckpt llm350m-base.pt --prompt "The history of the Roman Empire"
-  python sample.py --ckpt llm350m-sft.pt --chat --prompt "What is photosynthesis?"
+  python src/sample.py --ckpt llm350m-base.pt --prompt "The history of the Roman Empire"
+  python src/sample.py --ckpt llm350m-sft.pt --chat --prompt "What is photosynthesis?"
 """
 
 import argparse

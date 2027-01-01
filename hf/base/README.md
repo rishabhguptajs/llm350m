@@ -40,14 +40,14 @@ out = model.generate(ids, max_new_tokens=100, do_sample=True, temperature=0.8, t
 print(tok.decode(out[0]))
 ```
 
-It is a standard `LlamaForCausalLM`, so vLLM and TGI work too. For GGUF, use `export_gguf.py` from the GitHub repo. The context window is 1,024 tokens.
+It is a standard `LlamaForCausalLM`, so vLLM and TGI work too. For GGUF, use `scripts/export_gguf.py` from the GitHub repo. The context window is 1,024 tokens.
 
 ## Files
 
 | File | What |
 |---|---|
 | `model.safetensors`, `config.json`, `tokenizer.json` | Transformers format (fp32) |
-| `llm350m-base.pt` | The original checkpoint for the repo's own code (`python sample.py --ckpt llm350m-base.pt`) |
+| `llm350m-base.pt` | The original checkpoint for the repo's own code (`python src/sample.py --ckpt llm350m-base.pt`) |
 | `pre_decay.pt` | Step 3,507, saved just before the learning rate decay. Holds `model` and `optimizer` (AdamW state), so you can keep pretraining on new data without re-warming |
 
 ## Model

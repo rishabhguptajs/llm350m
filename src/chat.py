@@ -1,6 +1,6 @@
 """Talk to the model in the terminal.
-  .venv/bin/python chat.py                      # uses models/llm350m-chat.pt
-  .venv/bin/python chat.py --ckpt path.pt --temperature 0.7
+  .venv/bin/python src/chat.py                      # uses models/llm350m-chat.pt
+  .venv/bin/python src/chat.py --ckpt path.pt --temperature 0.7
 Commands: /reset clears the conversation, /exit quits.
 """
 import argparse

@@ -8,7 +8,7 @@ A 349M-parameter language model trained from random initialization for about $21
 | Chat model (SFT) | [rishabhguptajs/llm350m-sft](https://huggingface.co/rishabhguptajs/llm350m-sft) |
 | GGUF for llama.cpp and Ollama | [rishabhguptajs/llm350m-sft-GGUF](https://huggingface.co/rishabhguptajs/llm350m-sft-GGUF) |
 
-![llm350m vs. published models of similar size](benchmarks.png)
+![llm350m vs. published models of similar size](docs/benchmarks.png)
 
 The other models in the table saw 270 to 16,000 times more data, so llm350m loses most rows. The gap is much smaller than the data gap.
 
@@ -41,8 +41,8 @@ With this repo's own code (the original `.pt` checkpoints are in the Hugging Fac
 
 ```bash
 pip install torch tiktoken
-python chat.py --ckpt llm350m-sft.pt
-python sample.py --ckpt llm350m-base.pt --prompt "The history of the Roman Empire"
+python src/chat.py --ckpt llm350m-sft.pt
+python src/sample.py --ckpt llm350m-base.pt --prompt "The history of the Roman Empire"
 ```
 
 ## Model
@@ -77,7 +77,7 @@ Everything ran on Modal. Costs are estimates from Modal list prices.
 
 ## Benchmarks
 
-EleutherAI lm-evaluation-harness 0.4.13, run through [eval_suite.py](eval_suite.py). Raw results are in [evals/](evals/). For the SFT model, GSM8K and MATH-500 prompts were wrapped in the chat format. HumanEval and MBPP ran as plain code completions for both models, since that is what those prompts are.
+EleutherAI lm-evaluation-harness 0.4.13, run through [eval_suite.py](src/eval_suite.py). Raw results are in [evals/](evals/). For the SFT model, GSM8K and MATH-500 prompts were wrapped in the chat format. HumanEval and MBPP ran as plain code completions for both models, since that is what those prompts are.
 
 | Task | Shots | Base | SFT | Random |
 |---|---|---|---|---|
@@ -108,31 +108,31 @@ This is a small model trained on very little data. It writes fluent text but get
 
 | Path | What |
 |---|---|
-| `model.py` | The transformer |
-| `tokenizer.py`, `cl32k.tiktoken` | Tokenizer and chat format |
-| `collect.py`, `mixture.py`, `data.py` | Streams the Hub datasets, filters, packs and loads token shards |
-| `train.py` | Pretraining and SFT trainer (WSD schedule, resumable) |
-| `modal_app.py`, `budget.py` | Modal jobs with a hard per-stage budget |
-| `eval_suite.py`, `evaluate.py`, `hellaswag.py` | Benchmarks |
-| `sample.py`, `chat.py` | Generation and a terminal chat |
-| `export_hf.py`, `verify_hf.py`, `export_gguf.py` | Converts checkpoints to Hugging Face Llama format and checks the result matches the original |
-| `release.py`, `upload_hf.py` | Modal jobs that filled the missing benchmarks, exported both models and push them to the Hub |
+| `src/model.py` | The transformer |
+| `src/tokenizer.py`, `src/cl32k.tiktoken` | Tokenizer and chat format |
+| `src/collect.py`, `src/mixture.py`, `src/data.py` | Streams the Hub datasets, filters, packs and loads token shards |
+| `src/train.py` | Pretraining and SFT trainer (WSD schedule, resumable) |
+| `src/modal_app.py`, `src/budget.py` | Modal jobs with a hard per-stage budget |
+| `src/eval_suite.py`, `src/evaluate.py`, `src/hellaswag.py` | Benchmarks |
+| `src/sample.py`, `src/chat.py` | Generation and a terminal chat |
+| `src/export_hf.py`, `src/verify_hf.py` | Converts checkpoints to Hugging Face Llama format and checks the result matches the original |
+| `src/release.py`, `src/upload_hf.py` | Modal jobs that filled the missing benchmarks, exported both models and push them to the Hub |
+| `scripts/` | GGUF export, benchmark image and HTML report |
+| `tests/` | Offline tests with generated data, no downloads needed |
 | `hf/`, `space/` | Model cards for the Hub repos, and a Gradio chat app (`python space/app.py`) |
-| `bench_card.py`, `report.py` | Benchmark image and HTML report |
-| `research/` | Architecture, tokenizer and data experiments run before training |
-| `docs/pipeline.md` | Detailed reference for the data pipeline and Modal stages |
+| `docs/` | Pipeline reference, benchmark image and HTML report |
 | `logs/` | Training curves and the data manifest |
 | `evals/` | Raw benchmark results |
-| `test_*.py` | Offline tests with generated data, no downloads needed |
+| `research/` | Architecture, tokenizer and data experiments run before training |
 
 ## Reproduce
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-python -B -m unittest test_budget test_pipeline test_collect test_eval
+PYTHONPATH=src python -B -m unittest discover -s tests
 ```
 
-The full run needs a Modal account and a Hugging Face token stored as a Modal secret named `huggingface-secret`. Stage by stage: `prepare_data_retry2` (collects and packs the data on Modal, nothing is downloaded locally), `smoke_test`, `train`, `sft`, `eval_base`, `eval_sft`. See [docs/pipeline.md](docs/pipeline.md). The budget guard in `budget.py` refuses to start a stage that has already run, so set your own stage names and amounts first.
+The full run needs a Modal account and a Hugging Face token stored as a Modal secret named `huggingface-secret`. Stage by stage: `prepare_data_retry2` (collects and packs the data on Modal, nothing is downloaded locally), `smoke_test`, `train`, `sft`, `eval_base`, `eval_sft`. See [docs/pipeline.md](docs/pipeline.md). The budget guard in `src/budget.py` refuses to start a stage that has already run, so set your own stage names and amounts first.
 
 ## License
 

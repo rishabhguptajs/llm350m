@@ -1,7 +1,7 @@
 """Post-training jobs for the public release. Separate from the budgeted training app.
 
-  modal run release.py::fill_evals      # base MBPP + MATH-500, SFT HumanEval + MBPP as plain completions
-  modal run release.py::export          # both checkpoints to Hugging Face Llama format, verified
+  modal run src/release.py::fill_evals      # base MBPP + MATH-500, SFT HumanEval + MBPP as plain completions
+  modal run src/release.py::export          # both checkpoints to Hugging Face Llama format, verified
 
 Outputs land on the Volume under /vol/release and /vol/evals/fill. upload_hf.py pushes them to the Hub.
 """
@@ -17,7 +17,7 @@ gpu_image = eval_image.add_local_python_source("modal_app")
 export_image = with_code(
     base_image.pip_install("transformers==5.27.1", "safetensors==0.8.0", "tokenizers==0.23.3"),
     "export_hf", "verify_hf", "modal_app", "release",
-).add_local_dir(str(Path(__file__).with_name("hf")), "/root/hf")
+).add_local_dir(str(Path(__file__).resolve().parents[1] / "hf"), "/root/hf")
 
 OUT = f"{VOL}/release"
 MODELS = {"base": "349m", "sft": "349m-sft"}

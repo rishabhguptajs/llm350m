@@ -1,12 +1,12 @@
 """Benchmark scorecard image: our models beside published models of similar size (270M to 600M).
-  python bench_card.py            -> benchmarks.html and benchmarks.png (rendered with headless Chrome)
+  python scripts/bench_card.py            -> benchmarks.html and benchmarks.png (rendered with headless Chrome)
 """
 import html
 import json
 import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 BENCH = [("mmlu", "MMLU", 25), ("arc_easy", "ARC-E", 25), ("arc_challenge", "ARC-C", 25), ("hellaswag", "HellaSwag", 25),
          ("piqa", "PIQA", 50), ("winogrande", "Wino", 50), ("boolq", "BoolQ", 62.2), ("openbookqa", "OBQA", 25),
@@ -76,12 +76,12 @@ border-radius:2px;margin-right:8px;vertical-align:-2px}}tr.chance td,tr.chance t
 <li>Published rows come from each model's card or paper, often with other harnesses and shot counts (Olmicro uses olmo-eval, which reads high on WinoGrande), so treat them as context, not an exact ranking. MATH mixes MATH-500, full MATH and Minerva variants.</li>
 <li>Training data was filtered for 13-word overlaps with the GSM8K, MATH, MATH-500, HumanEval, MBPP and HellaSwag evaluation sets. MMLU, ARC, PIQA, WinoGrande, BoolQ and OpenBookQA were not filtered. Published scores: research/baselines.json, retrieved 2026-12-30.</li>
 </ul></div></body></html>"""
-    out = ROOT / "benchmarks.html"
+    out = ROOT / "docs/benchmarks.html"
     out.write_text(doc)
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
-                    "--window-size=1304,664", f"--screenshot={ROOT / 'benchmarks.png'}", out.as_uri()],
+                    "--window-size=1304,664", f"--screenshot={ROOT / 'docs/benchmarks.png'}", out.as_uri()],
                    capture_output=True, timeout=120)
-    print(ROOT / "benchmarks.png")
+    print(ROOT / "docs/benchmarks.png")
 
 
 if __name__ == "__main__":

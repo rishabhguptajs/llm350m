@@ -14,7 +14,7 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 from tokenizer import chat_tokens, encoding  # noqa: E402
 
 API = "https://datasets-server.huggingface.co/rows"

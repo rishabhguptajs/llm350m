@@ -19,7 +19,7 @@ from collect import (SOURCES, Decontam, fit_chat, message_chat, omi_solution, pa
 from mixture import verify
 from tokenizer import chat_tokens, encoding
 
-WORDS = sorted(set((Path(__file__).parent / "docs/pipeline.md").read_text().replace("\n", " ").split(" ")) - {""})
+WORDS = sorted(set((Path(__file__).resolve().parents[1] / "docs/pipeline.md").read_text().replace("\n", " ").split(" ")) - {""})
 GSM_QUESTION = ("Natalia sold clips to forty eight of her friends in April and then she sold half as many "
                 "clips in May how many clips did Natalia sell altogether in April and May")
 FIXTURE_FILES = {
